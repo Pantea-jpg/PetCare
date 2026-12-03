@@ -4,8 +4,8 @@ import { colors, radius } from "../../theme";
 type ButtonProps = {
   title: string;
   onPress: () => void;
-  variant?: "primary" | "ghost"; // primary = دکمه‌ی اصلی رنگی، ghost = فقط متن
-  loading?: boolean; // وقتی true باشه چرخنده نشون می‌ده و دکمه غیرفعال می‌شه
+  variant?: "primary" | "ghost"; 
+  loading?: boolean;
   disabled?: boolean;
 };
 
@@ -17,15 +17,14 @@ export default function Button({
   disabled = false,
 }: ButtonProps) {
   const isPrimary = variant === "primary";
-  const isDisabled = disabled || loading; // جلوی دو بار زدن پشت سر هم رو می‌گیره
-
+  const isDisabled = disabled || loading; 
   return (
     <Pressable
       onPress={onPress}
       disabled={isDisabled}
       accessibilityRole="button"
       accessibilityState={{ disabled: isDisabled, busy: loading }}
-      // pressed یعنی کاربر انگشتش روی دکمه‌ست؛ یه کم تیره‌ترش می‌کنیم
+   
       style={({ pressed }) => [
         styles.base,
         isPrimary ? styles.primary : styles.ghost,

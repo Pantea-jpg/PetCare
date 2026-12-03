@@ -35,7 +35,7 @@ export default function TextField({
   ...inputProps // بقیه‌ی props مستقیم می‌رن به TextInput
 }: TextFieldProps) {
   const [focused, setFocused] = useState(false);
-  const [hidden, setHidden] = useState(true); // برای دکمه‌ی چشم (نمایش/مخفی کردن رمز)
+  const [hidden, setHidden] = useState(true); 
 
   const borderColor = error ? colors.error : focused ? colors.primary : colors.border;
   const iconColor = error ? colors.error : focused ? colors.primary : colors.placeholder;
@@ -64,7 +64,7 @@ export default function TextField({
           {...inputProps}
         />
 
-        {/* فقط برای فیلدهای رمز، دکمه‌ی چشم نشون می‌دیم */}
+
         {secureTextEntry && (
           <Pressable
             onPress={() => setHidden((h) => !h)}
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   inputRow: {
-    flexDirection: "row", // آیکون، فیلد و دکمه‌ی چشم کنار هم
+    flexDirection: "row",
     alignItems: "center",
     gap: spacing.sm,
     borderWidth: 1.5,
@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primarySoft,
   },
   input: {
-    flex: 1, // همه‌ی جای باقی‌مونده رو بگیر
+    flex: 1,
     paddingVertical: 14,
     fontSize: 16,
     color: colors.text,
