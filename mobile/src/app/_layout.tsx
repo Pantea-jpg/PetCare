@@ -1,5 +1,6 @@
 import { SplashScreen, Stack } from "expo-router";
 import { AuthProvider, useAuth } from "../context/AuthContext";
+import { PetsProvider } from "../context/PetContext";
 
 // اسپلش‌اسکرین (لوگوی اول اپ) رو نگه دار تا وقتی بفهمیم کاربر لاگین هست یا نه.
 // بدون این، یه لحظه صفحه‌ی login دیده می‌شه و بعد می‌پره.
@@ -10,12 +11,13 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   return (
     <AuthProvider>
-      <SplashScreenController />
-      <RootNavigator />
+      <PetsProvider>
+        <SplashScreenController />
+        <RootNavigator />
+      </PetsProvider>
     </AuthProvider>
   );
 }
-
 
 function SplashScreenController() {
   const { loading } = useAuth();
@@ -25,17 +27,16 @@ function SplashScreenController() {
   return null;
 }
 
-
 function RootNavigator() {
   const { session } = useAuth();
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
-
       <Stack.Protected guard={!!session}>
         <Stack.Screen name="(tabs)" />
+        {/* صفحه‌های pets هم فقط برای کاربر لاگین‌شده‌ان؛ هدرشون رو pets/_layout.tsx می‌سازه */}
+        <Stack.Screen name="pets" />
       </Stack.Protected>
-
 
       <Stack.Protected guard={!session}>
         <Stack.Screen name="(auth)" />

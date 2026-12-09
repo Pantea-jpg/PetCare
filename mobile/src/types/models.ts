@@ -12,7 +12,7 @@ export const GENDERS = ["male", "female", "unknown"] as const;
 export type Species = (typeof SPECIES)[number];
 export type Gender = (typeof GENDERS)[number];
 
-export type Pet = {
+export interface Pet {
   id: string;
   user_id: string;
   name: string;
@@ -27,7 +27,7 @@ export type Pet = {
   notes: string | null;
   image_path: string | null;
   created_at: string;
-};
+}
 
 export interface NewPet {
   name: string;
@@ -42,7 +42,6 @@ export interface NewPet {
   notes?: string | null;
   image_path?: string | null;
 }
-
 
 export interface PetUpdate {
   name?: string;

@@ -8,19 +8,19 @@ import {
 } from "react";
 import { supabase } from "../services/supabase";
 
-type AuthContextType = {
+interface AuthContextType {
   session: Session | null;
   loading: boolean;
-};
+}
 
 const AuthContext = createContext<AuthContextType>({
   session: null,
   loading: true,
 });
 
-type AuthProviderProps = {
+interface AuthProviderProps {
   children: ReactNode;
-};
+}
 
 export function AuthProvider({ children }: AuthProviderProps) {
   const [session, setSession] = useState<Session | null>(null);
@@ -45,6 +45,19 @@ export function AuthProvider({ children }: AuthProviderProps) {
     };
 
     getSession();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      //به تغییرات احراز هویت گوش می‌ده:
+      setSession(session);
+      setLoading(false);
+    });
+
+    // Cleanup
+    return () => {
+      subscription.unsubscribe();
+    };
   }, []);
 
   return (
