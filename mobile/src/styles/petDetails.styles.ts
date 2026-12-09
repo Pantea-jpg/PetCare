@@ -123,3 +123,79 @@ export const styles = StyleSheet.create({
     color: colors.text,
   },
 });
+
+// --- بخش واکسن‌ها توی صفحه‌ی جزئیات ---
+export const vaccStyles = StyleSheet.create({
+  item: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    backgroundColor: colors.background,
+    borderRadius: radius.md,
+    padding: 12,
+  },
+  icon: {
+    width: 42,
+    height: 42,
+    borderRadius: radius.full,
+    backgroundColor: colors.lilacSoft,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  iconEmoji: {
+    fontSize: 20,
+  },
+  info: {
+    flex: 1,
+    gap: 2,
+  },
+  name: {
+    fontSize: 15,
+    fontWeight: "800",
+    color: colors.text,
+  },
+  meta: {
+    fontSize: 12,
+    color: colors.textMuted,
+  },
+  dueChip: {
+    alignSelf: "flex-start",
+    marginTop: 4,
+    backgroundColor: colors.primarySoft,
+    borderRadius: radius.full,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
+  dueChipText: {
+    fontSize: 11,
+    fontWeight: "700",
+    color: colors.primary,
+  },
+  message: {
+    fontSize: 14,
+    color: colors.textMuted,
+    textAlign: "center",
+    paddingVertical: spacing.sm,
+  },
+  error: {
+    color: colors.error,
+  },
+  addButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    minHeight: 48,
+    marginTop: 4,
+    borderRadius: radius.md,
+    borderWidth: 1.5,
+    borderStyle: "dashed",
+    borderColor: colors.lilac,
+    backgroundColor: colors.primarySoft,
+  },
+  addButtonText: {
+    color: colors.primary,
+    fontSize: 15,
+    fontWeight: "700",
+  },
+});

@@ -8,7 +8,6 @@ export const SPECIES = [
 ] as const;
 export const GENDERS = ["male", "female", "unknown"] as const;
 
-// از روی آرایه‌ها تایپ می‌سازیم:
 export type Species = (typeof SPECIES)[number];
 export type Gender = (typeof GENDERS)[number];
 
@@ -55,4 +54,27 @@ export interface PetUpdate {
   allergies?: string | null;
   notes?: string | null;
   image_path?: string | null;
+}
+
+export interface Vaccination {
+  id: string;
+  pet_id: string;
+  name: string;
+  date_given: string;
+  next_due_date: string | null;
+}
+
+export interface NewVaccination {
+  pet_id: string;
+  name: string;
+  date_given: string;
+  next_due_date: string | null;
+}
+
+export interface Reminder {
+  id: string;
+  name: string;
+  petName: string;
+  nextDueDate: string;
+  daysRemaining: number;
 }

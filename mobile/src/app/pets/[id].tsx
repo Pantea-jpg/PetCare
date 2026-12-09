@@ -1,4 +1,4 @@
-import { router, Stack, useLocalSearchParams } from "expo-router";
+import { router, Stack, useFocusEffect, useLocalSearchParams } from "expo-router";
 import {
   ActivityIndicator,
   Alert,
@@ -13,16 +13,65 @@ import InfoRow from "../../components/pet/InfoRow";
 import PawBackground from "../../components/PawBackground";
 import { SPECIES_LOOK } from "../../components/pet/PetCard.styles";
 import { calculateAge } from "../../utils/calculateAge";
-import { Pet } from "../../types/models";
-import { styles } from "../../styles/petDetails.styles";
+import { Pet, Vaccination } from "../../types/models";
+import { styles, vaccStyles } from "../../styles/petDetails.styles";
 import { colors } from "../../theme";
+import { useCallback, useEffect, useState } from "react";
+import { getVaccinations } from "../../services/vaccinations.service";
 
 export default function PetDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
 
+  const [vaccinations, setVaccinations] = useState<Vaccination[]>([]);
+  const [vaccinationLoading, setVaccinationLoading] = useState(false);
+  const [vaccinationError, setVaccinationError] = useState<string | null>(null);
+
   const { pets, removePet, loading } = usePets();
 
   const pet: Pet | undefined = pets.find((p) => p.id === id);
+
+  useFocusEffect(
+    useCallback(() => {
+      let isMounted = true;
+
+      const fetchVaccinations = async () => {
+        if (!pet?.id) return;
+
+        try {
+          setVaccinationLoading(true);
+          setVaccinationError(null);
+
+          const { data, error } = await getVaccinations(pet.id);
+
+          if (error) {
+            throw new Error(error);
+          }
+
+          if (isMounted) {
+            setVaccinations(data);
+          }
+        } catch (error) {
+          if (isMounted) {
+            setVaccinationError(
+              error instanceof Error
+                ? error.message
+                : "Failed to load vaccinations.",
+            );
+          }
+        } finally {
+          if (isMounted) {
+            setVaccinationLoading(false);
+          }
+        }
+      };
+
+      fetchVaccinations();
+
+      return () => {
+        isMounted = false;
+      };
+    }, [pet?.id]),
+  );
 
   if (loading) {
     return (
@@ -116,6 +165,51 @@ export default function PetDetailsScreen() {
             />
 
             <InfoRow label="Notes" value={pet.notes} />
+          </View>
+
+          <View style={styles.card}>
+            <Text style={styles.cardTitle}>Vaccinations 💉</Text>
+
+            {vaccinationLoading ? (
+              <Text style={vaccStyles.message}>Loading vaccinations...</Text>
+            ) : vaccinationError ? (
+              <Text style={[vaccStyles.message, vaccStyles.error]}>
+                {vaccinationError}
+              </Text>
+            ) : vaccinations.length === 0 ? (
+              <Text style={vaccStyles.message}>No vaccinations yet.</Text>
+            ) : (
+              vaccinations.map((vaccination) => (
+                <View key={vaccination.id} style={vaccStyles.item}>
+                  <View style={vaccStyles.icon}>
+                    <Text style={vaccStyles.iconEmoji}>💉</Text>
+                  </View>
+
+                  <View style={vaccStyles.info}>
+                    <Text style={vaccStyles.name}>{vaccination.name}</Text>
+
+                    <Text style={vaccStyles.meta}>
+                      Date given: {vaccination.date_given}
+                    </Text>
+
+                    <View style={vaccStyles.dueChip}>
+                      <Text style={vaccStyles.dueChipText}>
+                        Next due: {vaccination.next_due_date || "—"}
+                      </Text>
+                    </View>
+                  </View>
+                </View>
+              ))
+            )}
+
+            <TouchableOpacity
+              onPress={() => router.push(`/pets/${pet.id}/vaccinations/new`)}
+              activeOpacity={0.8}
+              style={vaccStyles.addButton}
+            >
+              <Ionicons name="add" size={20} color={colors.primary} />
+              <Text style={vaccStyles.addButtonText}>Add Vaccination</Text>
+            </TouchableOpacity>
           </View>
 
           <TouchableOpacity

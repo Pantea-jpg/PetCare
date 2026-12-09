@@ -43,3 +43,65 @@ using ( (select auth.uid()) = user_id );
 create index pets_user_id_idx on public.pets (user_id);
 
 grant select, insert, update, delete on public.pets to authenticated;
+
+-- ============================================================
+-- Vaccinations: each row is one vaccine given to one pet.
+-- next_due_date is used by the Reminders tab and (later) notifications.
+-- ============================================================
+create table public.vaccinations (
+  id            uuid primary key default gen_random_uuid(),
+  user_id       uuid not null default auth.uid()
+                references auth.users (id) on delete cascade,
+  pet_id        uuid not null
+                references public.pets (id) on delete cascade,  -- delete pet => its vaccinations go too
+  name          text not null check (length(trim(name)) > 0),
+  date_given    date not null,
+  next_due_date date,
+  notes         text,
+  created_at    timestamptz not null default now(),
+  constraint next_due_after_given
+    check (next_due_date is null or next_due_date >= date_given)
+);
+
+alter table public.vaccinations enable row level security;
+
+create policy "Users can view their own vaccinations"
+on public.vaccinations for select
+to authenticated
+using ( (select auth.uid()) = user_id );
+
+-- Insert/update: the row must be yours AND the pet must be yours,
+-- so nobody can attach a vaccination to someone else's pet.
+create policy "Users can add vaccinations to their own pets"
+on public.vaccinations for insert
+to authenticated
+with check (
+  (select auth.uid()) = user_id
+  and exists (
+    select 1 from public.pets
+    where pets.id = pet_id and pets.user_id = (select auth.uid())
+  )
+);
+
+create policy "Users can update their own vaccinations"
+on public.vaccinations for update
+to authenticated
+using ( (select auth.uid()) = user_id )
+with check (
+  (select auth.uid()) = user_id
+  and exists (
+    select 1 from public.pets
+    where pets.id = pet_id and pets.user_id = (select auth.uid())
+  )
+);
+
+create policy "Users can delete their own vaccinations"
+on public.vaccinations for delete
+to authenticated
+using ( (select auth.uid()) = user_id );
+
+create index vaccinations_user_id_idx on public.vaccinations (user_id);
+create index vaccinations_pet_id_idx on public.vaccinations (pet_id);
+create index vaccinations_next_due_idx on public.vaccinations (next_due_date);
+
+grant select, insert, update, delete on public.vaccinations to authenticated;

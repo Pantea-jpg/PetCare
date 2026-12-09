@@ -8,7 +8,6 @@ export default function TabsLayout() {
       screenOptions={{
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.placeholder,
-        // استایل پاستلی تب‌بار و هدر
         tabBarStyle: {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
@@ -24,16 +23,23 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: "My Pets",
-          headerShown: false, // My Pets هدر کیوت خودش رو داره
-          tabBarIcon: ({ color, size }) => <Ionicons name="paw" color={color as string} size={size} />,
+          headerShown: false,
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="paw" color={color as string} size={size} />
+          ),
         }}
       />
       <Tabs.Screen
         name="reminders"
         options={{
           title: "Reminders",
+          headerShown: false, // هدر کیوت خودش رو داره
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="notifications-outline" color={color as string} size={size} />
+            <Ionicons
+              name="notifications-outline"
+              size={size}
+              color={color as string}
+            />
           ),
         }}
       />
@@ -42,7 +48,11 @@ export default function TabsLayout() {
         options={{
           title: "Settings",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="settings-outline" color={color as string} size={size} />
+            <Ionicons
+              name="settings-outline"
+              color={color as string}
+              size={size}
+            />
           ),
         }}
       />
