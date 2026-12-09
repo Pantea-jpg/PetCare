@@ -1,0 +1,45 @@
+import { SplashScreen, Stack } from "expo-router";
+import { AuthProvider, useAuth } from "../context/AuthContext";
+
+// اسپلش‌اسکرین (لوگوی اول اپ) رو نگه دار تا وقتی بفهمیم کاربر لاگین هست یا نه.
+// بدون این، یه لحظه صفحه‌ی login دیده می‌شه و بعد می‌پره.
+SplashScreen.preventAutoHideAsync();
+
+// فایل _layout.tsx ریشه، اولین چیزیه که Expo Router اجرا می‌کنه و دور همه‌ی صفحه‌ها می‌پیچه.
+// پس AuthProvider رو اینجا می‌ذاریم تا همه‌ی صفحه‌ها به useAuth() دسترسی داشته باشن.
+export default function RootLayout() {
+  return (
+    <AuthProvider>
+      <SplashScreenController />
+      <RootNavigator />
+    </AuthProvider>
+  );
+}
+
+
+function SplashScreenController() {
+  const { loading } = useAuth();
+  if (!loading) {
+    SplashScreen.hideAsync();
+  }
+  return null;
+}
+
+
+function RootNavigator() {
+  const { session } = useAuth();
+
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+
+      <Stack.Protected guard={!!session}>
+        <Stack.Screen name="(tabs)" />
+      </Stack.Protected>
+
+
+      <Stack.Protected guard={!session}>
+        <Stack.Screen name="(auth)" />
+      </Stack.Protected>
+    </Stack>
+  );
+}

@@ -1,51 +1,59 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import type { Session, User } from "@supabase/supabase-js";
+import { Session } from "@supabase/supabase-js";
+import {
+  createContext,
+  ReactNode,
+  useState,
+  useEffect,
+  useContext,
+} from "react";
 import { supabase } from "../services/supabase";
 
-type AuthContextValue = {
+type AuthContextType = {
   session: Session | null;
-  user: User | null; 
-  loading: boolean; 
+  loading: boolean;
 };
 
+const AuthContext = createContext<AuthContextType>({
+  session: null,
+  loading: true,
+});
 
-const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+type AuthProviderProps = {
+  children: ReactNode;
+};
 
-
-export function AuthProvider({ children }: { children: ReactNode }) {
+export function AuthProvider({ children }: AuthProviderProps) {
   const [session, setSession] = useState<Session | null>(null);
-  const [loading, setLoading] = useState(true); 
+  const [loading, setLoading] = useState(true);
 
- 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setLoading(false);
-    });
+    const getSession = async () => {
+      try {
+        const { data, error } = await supabase.auth.getSession();
 
-    const { //یعنی به Supabase می‌گیم:
-            //«هر وقت وضعیت ورود یا خروج کاربر تغییر کرد، من رو باخبر کن.»
-      data: { subscription }, 
-    } = supabase.auth.onAuthStateChange((_event, newSession) => {
-      setSession(newSession);
-    });
+        if (error) {
+          console.error("Error getting session:", error.message);
+          return;
+        }
 
-    return () => subscription.unsubscribe();
+        setSession(data.session);
+      } catch (error) {
+        console.error("Unexpected error:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    getSession();
   }, []);
 
   return (
-
-    <AuthContext.Provider value={{ session, user: session?.user ?? null, loading }}>
+    <AuthContext.Provider value={{ session, loading }}>
       {children}
     </AuthContext.Provider>
   );
 }
 
-
 export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used inside <AuthProvider>");
-  }
-  return context;
+  return useContext(AuthContext);
 }

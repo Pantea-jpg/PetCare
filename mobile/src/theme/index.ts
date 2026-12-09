@@ -1,19 +1,22 @@
-// همه‌ی رنگ‌ها و اندازه‌های اپ یک جا.
-// اگه بعداً خواستی رنگ اصلی رو عوض کنی، فقط همین فایل رو تغییر بده.
+// تم پاستلی بنفش و یاسی 💜
+// کنتراست رنگ‌های متن و دکمه طوری انتخاب شده که روی گوشی راحت خونده بشن.
 export const colors = {
-  primary: "#6C63FF",
-  primaryDark: "#5148E5",
-  primarySoft: "#ECEBFF",
-  background: "#F6F5FF",
-  surface: "#FFFFFF",
-  text: "#1F1B2E",
-  textMuted: "#6B6880",
-  border: "#E4E1EE",
-  placeholder: "#A09CB0",
-  error: "#D93A3F",
-  errorSoft: "#FDECEC",
-  success: "#228B57",
-  successSoft: "#E6F6EC",
+  primary: "#7E5FD8", // بنفش اصلی (دکمه‌ها، لینک‌ها) — با متن سفید خوانا
+  primaryDark: "#6A4BC4", // وقتی دکمه فشار داده می‌شه
+  primarySoft: "#EFE8FF", // پس‌زمینه‌ی ملایم (فیلد فعال، دکمه‌ی ghost)
+  lilac: "#CDB9FF", // یاسی (پنجه‌ها، تزئینات)
+  lilacSoft: "#E6DCFF",
+  blush: "#F7D6EC", // صورتی خیلی کم‌رنگ برای تزئین
+  background: "#F7F3FF", // پس‌زمینه‌ی صفحه
+  surface: "#FFFFFF", // کارت‌ها
+  text: "#3B2F5C", // متن اصلی (بنفش خیلی تیره)
+  textMuted: "#7D7299", // متن کم‌رنگ‌تر
+  border: "#E3D9FA",
+  placeholder: "#AFA4CB",
+  error: "#D6456B",
+  errorSoft: "#FDEBF1",
+  success: "#2F8F68",
+  successSoft: "#E4F5EC",
   white: "#FFFFFF",
 };
 
@@ -26,8 +29,8 @@ export const spacing = {
 };
 
 export const radius = {
-  sm: 8,
-  md: 14,
-  lg: 24,
+  sm: 10,
+  md: 16,
+  lg: 28,
   full: 999,
 };
