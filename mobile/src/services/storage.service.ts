@@ -1,0 +1,1 @@
+export const REMINDERS_KEY = "reminders_enabled";

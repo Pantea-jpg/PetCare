@@ -1,7 +1,8 @@
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
 import VaccinationCard from "../../components/pet/VaccinationCard";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { usePets } from "../../context/PetContext";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { Reminder, Vaccination } from "../../types/models";
 import { getVaccinations } from "../../services/vaccinations.service";
@@ -11,6 +12,7 @@ import PawBackground from "../../components/PawBackground";
 import { styles } from "../../styles/reminders.styles";
 import { colors } from "../../theme";
 import { useFocusEffect } from "expo-router";
+import { REMINDERS_KEY } from "../../services/storage.service";
 
 export default function RemindersScreen() {
   const { pets } = usePets();
@@ -18,6 +20,7 @@ export default function RemindersScreen() {
   const [reminders, setReminders] = useState<Reminder[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [remindersEnabled, setRemindersEnabled] = useState(true);
 
   const calculateDaysRemaining = (date: string): number => {
     const [year, month, day] = date.split("-").map(Number);
@@ -90,7 +93,37 @@ export default function RemindersScreen() {
 
   useFocusEffect(
     useCallback(() => {
-      fetchReminders();
+      let isActive = true;
+
+      const loadReminders = async () => {
+        try {
+          const savedValue = await AsyncStorage.getItem(REMINDERS_KEY);
+          const enabled = savedValue === null ? true : JSON.parse(savedValue);
+
+          if (!isActive) return;
+
+          setRemindersEnabled(enabled);
+
+          if (enabled) {
+            await fetchReminders();
+          } else {
+            setReminders([]);
+            setError(null);
+            setLoading(false);
+          }
+        } catch (error) {
+          if (isActive) {
+            setError("Failed to load reminder settings.");
+            setLoading(false);
+          }
+        }
+      };
+
+      loadReminders();
+
+      return () => {
+        isActive = false;
+      };
     }, [pets]),
   );
 
@@ -113,6 +146,24 @@ export default function RemindersScreen() {
       ) : error ? (
         <View style={styles.center}>
           <Text style={styles.errorText}>{error}</Text>
+        </View>
+      ) : !remindersEnabled ? (
+        <View style={styles.list}>
+          {header}
+
+          <View style={styles.empty}>
+            <View style={styles.emptyIcon}>
+              <Ionicons
+                name="notifications-off-outline"
+                size={44}
+                color={colors.primary}
+              />
+            </View>
+            <Text style={styles.emptyTitle}>Reminders are off 🔕</Text>
+            <Text style={styles.emptyText}>
+              Turn on reminders in Settings to see upcoming vaccinations.
+            </Text>
+          </View>
         </View>
       ) : (
         <FlatList

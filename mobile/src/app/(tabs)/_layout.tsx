@@ -47,6 +47,7 @@ export default function TabsLayout() {
         name="settings"
         options={{
           title: "Settings",
+          headerShown: false, // هدر خودش رو داره (مثل Reminders)
           tabBarIcon: ({ color, size }) => (
             <Ionicons
               name="settings-outline"
