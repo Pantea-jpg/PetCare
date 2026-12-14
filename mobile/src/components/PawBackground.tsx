@@ -1,4 +1,5 @@
-// پس‌زمینه‌ی تزئینی: ردپای پنجه‌ی گربه که آروم از پشت صفحه رد می‌شه 🐾
+// پس‌زمینه‌ی تزئینی: ردپای پنجه‌ی گربه که آروم از پشت صفحه رد می‌شه
+// (امضای اپ: پنجه‌ها با سه رنگ یاسی پلت، #CCA3FF و #DABCFF و #E5D0FF)
 // (بخش Styling — AI مجاز. فقط برای ظاهره و هیچ داده یا منطقی از اپ نداره.)
 //
 // چطور کار می‌کنه:
@@ -20,8 +21,8 @@ type Trail = {
 };
 
 const TRAILS: Trail[] = [
-  { startX: -0.05, startY: 0.78, angle: -32, steps: 9, startDelay: 0, color: colors.lilac, size: 26 },
-  { startX: 1.02, startY: 0.12, angle: 148, steps: 8, startDelay: 2600, color: colors.blush, size: 22 },
+  { startX: -0.05, startY: 0.78, angle: -32, steps: 9, startDelay: 0, color: colors.lilacDeep, size: 26 },
+  { startX: 1.02, startY: 0.12, angle: 148, steps: 8, startDelay: 2600, color: colors.lilac, size: 22 },
   { startX: 0.1, startY: -0.03, angle: 62, steps: 7, startDelay: 5200, color: colors.lilacSoft, size: 20 },
 ];
 
@@ -40,8 +41,6 @@ export default function PawBackground() {
   return (
     // pointerEvents="none": پنجه‌ها هیچ لمسی رو نمی‌گیرن و فرم زیرشون کار می‌کنه
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
-      <View style={[styles.blob, styles.blobTop]} />
-      <View style={[styles.blob, styles.blobBottom]} />
       {TRAILS.map((trail, index) => (
         <PawTrail key={index} trail={trail} width={width} height={height} />
       ))}
@@ -68,7 +67,7 @@ function PawTrail({ trail, width, height }: { trail: Trail; width: number; heigh
             Animated.timing(value, {
               toValue: 1,
               duration: FADE_IN,
-              easing: Easing.out(Easing.back(2)),
+              easing: Easing.out(Easing.back(1.4)), // یه «پاپ» کوچیک، مثل قدم گذاشتن
               useNativeDriver: USE_NATIVE,
             }),
             Animated.delay(HOLD),
@@ -128,26 +127,5 @@ function PawTrail({ trail, width, height }: { trail: Trail; width: number; heigh
 const styles = StyleSheet.create({
   paw: {
     position: "absolute",
-  },
-  // دو تا دایره‌ی بزرگ و محو پشت صفحه، برای حس نرم و پاستلی
-  blob: {
-    position: "absolute",
-    borderRadius: 999,
-  },
-  blobTop: {
-    width: 320,
-    height: 320,
-    top: -120,
-    right: -110,
-    backgroundColor: colors.lilacSoft,
-    opacity: 0.6,
-  },
-  blobBottom: {
-    width: 280,
-    height: 280,
-    bottom: -110,
-    left: -100,
-    backgroundColor: colors.blush,
-    opacity: 0.45,
   },
 });

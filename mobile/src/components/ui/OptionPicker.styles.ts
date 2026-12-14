@@ -1,38 +1,35 @@
 // استایل OptionPicker — گزینه‌ها به شکل «چیپ»های گرد پاستلی (بخش Styling — AI مجاز)
 import { StyleSheet } from "react-native";
-import { colors, radius } from "../../theme";
+import { colors, radius, spacing } from "../../theme";
 
 export const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 8,
+    gap: spacing.sm,
   },
   option: {
-    paddingVertical: 9,
-    paddingHorizontal: 16,
+    minHeight: 36,
+    justifyContent: "center",
+    paddingHorizontal: spacing.md,
     borderRadius: radius.full,
-    backgroundColor: "#FBF9FF",
+    backgroundColor: colors.field,
     borderWidth: 1.5,
-    borderColor: colors.border,
+    borderColor: colors.borderStrong,
   },
+  // گزینه‌ی انتخاب‌شده: یاسی پررنگ، بدون درخشش
   selectedOption: {
-    backgroundColor: colors.primary,
-    borderColor: colors.primary,
-    shadowColor: colors.primary,
-    shadowOpacity: 0.25,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 2,
+    backgroundColor: colors.accent,
+    borderColor: colors.accent,
   },
   optionText: {
-    color: colors.textMuted,
+    color: colors.textSecondary,
     fontSize: 14,
-    fontWeight: "600",
+    fontWeight: "500",
     textTransform: "capitalize", // "cat" → "Cat"
   },
   selectedOptionText: {
-    color: colors.white,
-    fontWeight: "700",
+    color: colors.onAccent,
+    fontWeight: "600",
   },
 });

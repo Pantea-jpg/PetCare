@@ -5,35 +5,38 @@ import { colors, radius, spacing } from "../../theme";
 
 export const styles = StyleSheet.create({
   wrapper: {
-    gap: 6,
+    gap: spacing.sm,
   },
   label: {
     fontSize: 14,
-    fontWeight: "600",
+    fontWeight: "500",
     color: colors.text,
   },
   inputRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.sm,
+    minHeight: 48,
     borderWidth: 1.5,
+    borderColor: colors.borderStrong,
     borderRadius: radius.md,
-    paddingHorizontal: 14,
-    backgroundColor: colors.surface,
+    paddingHorizontal: spacing.md,
+    backgroundColor: colors.field,
   },
   inputRowFocused: {
-    backgroundColor: colors.primarySoft,
+    backgroundColor: colors.tint,
+    borderColor: colors.lilacDeep,
   },
   input: {
     flex: 1,
-    paddingVertical: 14,
+    paddingVertical: 12,
     fontSize: 16,
     color: colors.text,
   },
   messageRow: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 4,
+    gap: spacing.xs,
   },
   errorText: {
     flex: 1,

@@ -21,6 +21,6 @@ export const styles = StyleSheet.create({
     flex: 1,
     fontSize: 14,
     lineHeight: 20,
-    fontWeight: "500",
+    fontWeight: "400",
   },
 });

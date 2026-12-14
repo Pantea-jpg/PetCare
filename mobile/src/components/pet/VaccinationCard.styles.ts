@@ -1,26 +1,23 @@
 // استایل کارت یادآوری واکسن (بخش Styling — AI مجاز)
 import { StyleSheet } from "react-native";
-import { colors, radius, spacing } from "../../theme";
+import { colors, radius, shadows, spacing } from "../../theme";
 
 export const styles = StyleSheet.create({
   card: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 14,
+    gap: 12,
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
-    padding: spacing.md,
+    padding: 12,
+    paddingRight: spacing.md,
     borderWidth: 1,
     borderColor: colors.border,
-    shadowColor: colors.primary,
-    shadowOpacity: 0.1,
-    shadowRadius: 14,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 3,
+    ...shadows.card,
   },
   icon: {
-    width: 52,
-    height: 52,
+    width: 48,
+    height: 48,
     borderRadius: radius.full,
     borderWidth: 3,
     borderColor: colors.white,
@@ -28,47 +25,50 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
   },
   iconEmoji: {
-    fontSize: 24,
+    fontSize: 22,
   },
   info: {
     flex: 1,
-    gap: 3,
+    gap: 2,
   },
   name: {
-    fontSize: 17,
-    fontWeight: "800",
+    fontSize: 16,
+    fontWeight: "600",
     color: colors.text,
   },
   pet: {
     fontSize: 13,
-    fontWeight: "600",
+    fontWeight: "500",
     color: colors.primary,
   },
   date: {
     fontSize: 12,
+    lineHeight: 16,
     color: colors.textMuted,
+    fontVariant: ["tabular-nums"],
   },
   badge: {
-    borderRadius: radius.md,
-    paddingHorizontal: 10,
-    paddingVertical: 8,
+    borderRadius: radius.sm,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.sm,
     maxWidth: 96,
     alignItems: "center",
   },
   badgeText: {
     fontSize: 12,
-    fontWeight: "800",
+    fontWeight: "600",
     textAlign: "center",
+    fontVariant: ["tabular-nums"],
   },
 });
 
 // فقط برای ظاهر: هر چی نوبت نزدیک‌تر، رنگ گرم‌تر
 export const urgencyLook = (daysRemaining: number) => {
   if (daysRemaining <= 3) {
-    return { bg: "#FDE7F1", text: colors.error }; // صورتی — خیلی نزدیک
+    return { bg: colors.errorSoft, text: colors.error }; // صورتی — خیلی نزدیک
   }
   if (daysRemaining <= 7) {
-    return { bg: "#FFE9D6", text: "#B5652A" }; // هلویی — این هفته
+    return { bg: colors.warningSoft, text: colors.warning }; // هلویی — این هفته
   }
   return { bg: colors.primarySoft, text: colors.primary }; // یاسی — وقت هست
 };

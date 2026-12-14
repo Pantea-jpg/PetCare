@@ -1,7 +1,7 @@
 // استایل‌ها (AI مجاز: Styling). کامپوننت رو خودت بنویس و این‌ها رو import کن:
 // import { styles } from "./AuthLayout.styles";
 import { StyleSheet } from "react-native";
-import { colors, radius, spacing } from "../../theme";
+import { colors, radius, shadows, spacing } from "../../theme";
 
 export const styles = StyleSheet.create({
   safeArea: {
@@ -17,36 +17,34 @@ export const styles = StyleSheet.create({
     padding: spacing.lg,
     gap: spacing.lg,
     width: "100%",
-    maxWidth: 480,
+    maxWidth: 440,
     alignSelf: "center",
   },
   brand: {
     alignItems: "center",
-    gap: 6,
+    gap: spacing.xs,
   },
   logo: {
     width: 72,
     height: 72,
     borderRadius: radius.full,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.primarySoft,
+    borderWidth: 4,
+    borderColor: colors.white,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: spacing.sm,
-
-    shadowColor: colors.primary,
-    shadowOpacity: 0.35,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 6,
+    ...shadows.card,
   },
   appName: {
     fontSize: 28,
-    fontWeight: "800",
+    fontWeight: "600",
     color: colors.text,
   },
   tagline: {
     fontSize: 14,
-    color: colors.textMuted,
+    lineHeight: 20,
+    color: colors.textSecondary,
     textAlign: "center",
   },
   card: {
@@ -54,24 +52,22 @@ export const styles = StyleSheet.create({
     borderRadius: radius.lg,
     padding: spacing.lg,
     gap: spacing.md,
-    shadowColor: "#000",
-    shadowOpacity: 0.06,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 2,
+    borderWidth: 1,
+    borderColor: colors.border,
+    ...shadows.card,
   },
   header: {
-    gap: 4,
+    gap: spacing.xs,
     marginBottom: spacing.xs,
   },
   title: {
     fontSize: 22,
-    fontWeight: "700",
+    fontWeight: "600",
     color: colors.text,
   },
   subtitle: {
     fontSize: 14,
-    color: colors.textMuted,
+    color: colors.textSecondary,
   },
   footer: {
     flexDirection: "row",

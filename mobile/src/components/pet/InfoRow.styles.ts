@@ -1,32 +1,34 @@
 // استایل InfoRow — هر سطر یه «قرص» یاسی کم‌رنگ: برچسب سمت چپ، مقدار سمت راست (بخش Styling — AI مجاز)
+// گوشه‌ی ۱۲ چون داخل کارتی با گوشه‌ی ۲۴ و فاصله‌ی داخلی ۱۲ می‌شینه
 import { StyleSheet } from "react-native";
-import { colors, radius } from "../../theme";
+import { colors, radius, spacing } from "../../theme";
 
 export const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
     alignItems: "flex-start",
     justifyContent: "space-between",
-    gap: 16,
-    backgroundColor: colors.background,
-    borderRadius: radius.md,
-    paddingHorizontal: 16,
-    paddingVertical: 13,
+    gap: spacing.md,
+    backgroundColor: colors.tint,
+    borderRadius: radius.sm,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 12,
   },
   label: {
     fontSize: 14,
-    fontWeight: "600",
-    color: colors.textMuted,
+    fontWeight: "400",
+    color: colors.textSecondary,
   },
   value: {
     flexShrink: 1,
     textAlign: "right",
     fontSize: 15,
-    fontWeight: "700",
+    fontWeight: "500",
     color: colors.text,
+    fontVariant: ["tabular-nums"],
   },
   empty: {
     color: colors.placeholder,
-    fontWeight: "600",
+    fontWeight: "400",
   },
 });

@@ -1,6 +1,6 @@
 // استایل فرم پت (Add Pet، و بعداً Edit) — بخش Styling، AI مجاز
 import { StyleSheet } from "react-native";
-import { colors, radius, spacing } from "../theme";
+import { colors, radius, shadows, spacing } from "../theme";
 
 export const styles = StyleSheet.create({
   screen: {
@@ -12,8 +12,8 @@ export const styles = StyleSheet.create({
   },
   content: {
     padding: spacing.lg,
-    paddingBottom: spacing.xl * 2,
-    gap: 18,
+    paddingBottom: spacing.xxl,
+    gap: spacing.md,
     width: "100%",
     maxWidth: 560,
     alignSelf: "center",
@@ -22,34 +22,33 @@ export const styles = StyleSheet.create({
   // --- بالای صفحه: آواتار که با انتخاب نوع حیوون عوض می‌شه ---
   hero: {
     alignItems: "center",
-    gap: 4,
+    gap: spacing.xs,
+    marginBottom: spacing.sm,
   },
   avatar: {
     width: 92,
     height: 92,
     borderRadius: radius.full,
-    borderWidth: 5,
+    borderWidth: 4,
     borderColor: colors.white,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: spacing.sm,
-    shadowColor: colors.primary,
-    shadowOpacity: 0.2,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 4,
+    ...shadows.float,
   },
   avatarEmoji: {
     fontSize: 44,
   },
   title: {
-    fontSize: 26,
-    fontWeight: "800",
+    fontSize: 24,
+    lineHeight: 30,
+    fontWeight: "600",
     color: colors.text,
   },
   subtitle: {
     fontSize: 14,
-    color: colors.textMuted,
+    lineHeight: 20,
+    color: colors.textSecondary,
   },
 
   // --- کارت فرم ---
@@ -57,17 +56,13 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
     padding: spacing.lg,
-    gap: 18,
+    gap: 20,
     borderWidth: 1,
     borderColor: colors.border,
-    shadowColor: colors.primary,
-    shadowOpacity: 0.1,
-    shadowRadius: 20,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 3,
+    ...shadows.card,
   },
   field: {
-    gap: 8,
+    gap: spacing.sm,
   },
   row: {
     flexDirection: "row",
@@ -78,56 +73,55 @@ export const styles = StyleSheet.create({
   },
   label: {
     fontSize: 14,
-    fontWeight: "700",
+    fontWeight: "500",
     color: colors.text,
   },
   required: {
     color: colors.error,
   },
   input: {
-    backgroundColor: "#FBF9FF",
+    backgroundColor: colors.field,
     borderWidth: 1.5,
-    borderColor: colors.border,
+    borderColor: colors.borderStrong,
     borderRadius: radius.md,
-    paddingHorizontal: 14,
-    paddingVertical: 13,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 12,
+    minHeight: 48,
     fontSize: 16,
     color: colors.text,
   },
   textArea: {
-    minHeight: 110,
+    minHeight: 112,
+    textAlignVertical: "top",
   },
 
   // --- دکمه‌ها ---
   button: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.accent,
     borderRadius: radius.md,
-    minHeight: 54,
+    minHeight: 52,
     flexDirection: "row",
-    gap: 8,
+    gap: spacing.sm,
     alignItems: "center",
     justifyContent: "center",
-    shadowColor: colors.primary,
-    shadowOpacity: 0.3,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 3,
+    marginTop: spacing.sm,
   },
   buttonDisabled: {
-    opacity: 0.7,
+    opacity: 0.6,
   },
   buttonText: {
-    color: colors.white,
-    fontSize: 17,
-    fontWeight: "700",
+    color: colors.onAccent,
+    fontSize: 16,
+    fontWeight: "600",
   },
   cancel: {
     alignItems: "center",
-    paddingVertical: 10,
+    justifyContent: "center",
+    minHeight: 44,
   },
   cancelText: {
-    color: colors.textMuted,
+    color: colors.textSecondary,
     fontSize: 15,
-    fontWeight: "600",
+    fontWeight: "500",
   },
 });

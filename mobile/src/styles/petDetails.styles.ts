@@ -1,6 +1,6 @@
 // استایل صفحه‌ی جزئیات پت (بخش Styling — AI مجاز)
 import { StyleSheet } from "react-native";
-import { colors, radius, spacing } from "../theme";
+import { colors, radius, shadows, spacing } from "../theme";
 
 export const styles = StyleSheet.create({
   screen: {
@@ -9,18 +9,19 @@ export const styles = StyleSheet.create({
   },
   content: {
     padding: spacing.lg,
-    paddingBottom: spacing.xl * 2,
-    gap: 18,
+    paddingBottom: spacing.xxl,
+    gap: spacing.md,
     width: "100%",
     maxWidth: 560,
     alignSelf: "center",
   },
 
-  // --- بالای صفحه ---
+  // --- بالای صفحه: آواتار استیکری حیوون ---
   hero: {
     alignItems: "center",
-    gap: 8,
+    gap: spacing.sm,
     paddingTop: spacing.sm,
+    marginBottom: spacing.sm,
   },
   avatar: {
     width: 120,
@@ -30,54 +31,49 @@ export const styles = StyleSheet.create({
     borderColor: colors.white,
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 4,
-    shadowColor: colors.primary,
-    shadowOpacity: 0.22,
-    shadowRadius: 18,
-    shadowOffset: { width: 0, height: 10 },
-    elevation: 5,
+    marginBottom: spacing.xs,
+    ...shadows.float,
   },
   avatarEmoji: {
-    fontSize: 58,
+    fontSize: 56,
   },
   name: {
-    fontSize: 30,
-    fontWeight: "800",
+    fontSize: 28,
+    lineHeight: 34,
+    fontWeight: "600",
     color: colors.text,
   },
   chip: {
     backgroundColor: colors.primarySoft,
     borderRadius: radius.full,
-    paddingHorizontal: 14,
-    paddingVertical: 5,
+    paddingHorizontal: 12,
+    paddingVertical: spacing.xs,
   },
   chipText: {
     color: colors.primary,
     fontSize: 13,
-    fontWeight: "700",
+    fontWeight: "500",
     textTransform: "capitalize",
   },
 
   // --- کارت اطلاعات ---
+  // گوشه‌ی کارت ۲۴ و فاصله‌ی داخلی ۱۲، پس سطرهای داخلش گوشه‌ی ۱۲ دارن
   card: {
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
-    padding: spacing.md,
-    gap: 8,
+    padding: 12,
+    gap: spacing.sm,
     borderWidth: 1,
     borderColor: colors.border,
-    shadowColor: colors.primary,
-    shadowOpacity: 0.1,
-    shadowRadius: 20,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 3,
+    ...shadows.card,
   },
   cardTitle: {
     fontSize: 16,
-    fontWeight: "800",
+    fontWeight: "600",
     color: colors.text,
-    marginLeft: 4,
-    marginBottom: 4,
+    marginLeft: spacing.xs,
+    marginTop: spacing.xs,
+    marginBottom: spacing.xs,
   },
 
   // --- دکمه‌ی حذف: قرمز ملایم، نه خیلی ترسناک ---
@@ -85,17 +81,18 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 8,
+    gap: spacing.sm,
     minHeight: 52,
+    marginTop: spacing.sm,
     borderRadius: radius.md,
     backgroundColor: colors.errorSoft,
-    borderWidth: 1.5,
-    borderColor: "#F6C5D3",
+    borderWidth: 1,
+    borderColor: colors.errorBorder,
   },
   deleteText: {
     color: colors.error,
     fontSize: 16,
-    fontWeight: "700",
+    fontWeight: "500",
   },
 
   // --- حالت‌های «در حال بارگذاری» و «پیدا نشد» ---
@@ -112,14 +109,14 @@ export const styles = StyleSheet.create({
     height: 96,
     borderRadius: radius.full,
     backgroundColor: colors.primarySoft,
-    borderWidth: 5,
+    borderWidth: 4,
     borderColor: colors.white,
     alignItems: "center",
     justifyContent: "center",
   },
   stateText: {
-    fontSize: 18,
-    fontWeight: "700",
+    fontSize: 17,
+    fontWeight: "500",
     color: colors.text,
   },
 });
@@ -130,15 +127,15 @@ export const vaccStyles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    backgroundColor: colors.background,
-    borderRadius: radius.md,
+    backgroundColor: colors.tint,
+    borderRadius: radius.sm,
     padding: 12,
   },
   icon: {
-    width: 42,
-    height: 42,
+    width: 40,
+    height: 40,
     borderRadius: radius.full,
-    backgroundColor: colors.lilacSoft,
+    backgroundColor: colors.white,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -151,25 +148,28 @@ export const vaccStyles = StyleSheet.create({
   },
   name: {
     fontSize: 15,
-    fontWeight: "800",
+    fontWeight: "500",
     color: colors.text,
   },
   meta: {
     fontSize: 12,
+    lineHeight: 16,
     color: colors.textMuted,
+    fontVariant: ["tabular-nums"],
   },
   dueChip: {
     alignSelf: "flex-start",
-    marginTop: 4,
+    marginTop: spacing.xs,
     backgroundColor: colors.primarySoft,
     borderRadius: radius.full,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 2,
   },
   dueChipText: {
-    fontSize: 11,
-    fontWeight: "700",
+    fontSize: 12,
+    fontWeight: "500",
     color: colors.primary,
+    fontVariant: ["tabular-nums"],
   },
   message: {
     fontSize: 14,
@@ -180,22 +180,22 @@ export const vaccStyles = StyleSheet.create({
   error: {
     color: colors.error,
   },
+  // دکمه‌ی «Add Vaccination» با خط‌چین یاسی، مثل جای خالی یه استیکر
   addButton: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 6,
+    gap: spacing.sm,
     minHeight: 48,
-    marginTop: 4,
-    borderRadius: radius.md,
+    borderRadius: radius.sm,
     borderWidth: 1.5,
     borderStyle: "dashed",
-    borderColor: colors.lilac,
-    backgroundColor: colors.primarySoft,
+    borderColor: colors.lilacDeep,
+    backgroundColor: colors.field,
   },
   addButtonText: {
     color: colors.primary,
     fontSize: 15,
-    fontWeight: "700",
+    fontWeight: "500",
   },
 });

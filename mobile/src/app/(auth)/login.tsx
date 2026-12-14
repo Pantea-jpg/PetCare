@@ -60,11 +60,13 @@ export default function LoginScreen() {
             <View style={authStyles.logo}>
               <Ionicons name="paw" size={40} color={colors.primary} />
               <View style={authStyles.heart}>
-                <Ionicons name="heart" size={11} color={colors.white} />
+                <Ionicons name="heart" size={11} color={colors.onAccent} />
               </View>
             </View>
             <Text style={authStyles.appName}>PetCare</Text>
-            <Text style={authStyles.tagline}>Manage their health. Remember every moment.</Text>
+            <Text style={authStyles.tagline}>
+              Manage their health. Remember every moment.
+            </Text>
           </View>
 
           <View style={authStyles.card}>
@@ -95,7 +97,7 @@ export default function LoginScreen() {
               style={[authStyles.button, loading && authStyles.buttonDisabled]}
             >
               {loading ? (
-                <ActivityIndicator color={colors.white} />
+                <ActivityIndicator color={colors.onAccent} />
               ) : (
                 <Text style={authStyles.buttonText}>Login</Text>
               )}

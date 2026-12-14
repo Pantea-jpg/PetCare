@@ -1,6 +1,6 @@
 // استایل تب Reminders (بخش Styling — AI مجاز)
 import { StyleSheet } from "react-native";
-import { colors, radius, spacing } from "../theme";
+import { colors, radius, shadows, spacing } from "../theme";
 
 export const styles = StyleSheet.create({
   screen: {
@@ -11,41 +11,43 @@ export const styles = StyleSheet.create({
     flexGrow: 1,
     padding: spacing.lg,
     paddingBottom: spacing.xl,
-    gap: 14,
+    gap: 12,
     width: "100%",
     maxWidth: 560,
     alignSelf: "center",
   },
   header: {
-    marginBottom: spacing.sm,
-    gap: 4,
+    marginBottom: spacing.md,
+    gap: spacing.xs,
   },
   hello: {
     fontSize: 14,
-    fontWeight: "600",
+    fontWeight: "500",
     color: colors.primary,
   },
   title: {
-    fontSize: 30,
-    fontWeight: "800",
+    fontSize: 28,
+    lineHeight: 34,
+    fontWeight: "600",
     color: colors.text,
   },
   subtitle: {
     fontSize: 14,
-    color: colors.textMuted,
+    lineHeight: 20,
+    color: colors.textSecondary,
   },
   center: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    gap: 10,
+    gap: spacing.sm,
     padding: spacing.lg,
   },
   empty: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    gap: 10,
+    gap: spacing.sm,
     paddingVertical: spacing.xl,
   },
   emptyIcon: {
@@ -53,32 +55,29 @@ export const styles = StyleSheet.create({
     height: 104,
     borderRadius: radius.full,
     backgroundColor: colors.primarySoft,
-    borderWidth: 5,
+    borderWidth: 4,
     borderColor: colors.white,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: spacing.sm,
-    shadowColor: colors.primary,
-    shadowOpacity: 0.2,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 4,
+    ...shadows.card,
   },
   emptyTitle: {
     fontSize: 20,
-    fontWeight: "800",
+    fontWeight: "600",
     color: colors.text,
     textAlign: "center",
   },
   emptyText: {
     fontSize: 14,
-    color: colors.textMuted,
+    lineHeight: 20,
+    color: colors.textSecondary,
     textAlign: "center",
     maxWidth: 260,
   },
   errorText: {
     fontSize: 15,
-    fontWeight: "600",
+    fontWeight: "500",
     color: colors.error,
     textAlign: "center",
   },
