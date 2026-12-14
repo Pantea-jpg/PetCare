@@ -1,5 +1,11 @@
 import { router } from "expo-router";
-import { FlatList, Text, TouchableOpacity, View } from "react-native";
+import {
+  ActivityIndicator,
+  FlatList,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import PetCard from "../../components/pet/PetCard";
@@ -19,35 +25,41 @@ export default function MyPetsScreen() {
     <SafeAreaView style={styles.screen} edges={["top"]}>
       <PawBackground />
 
-      <FlatList
-        data={pets}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <PetCard pet={item} onPress={handlePetPress} />
-        )}
-        ListHeaderComponent={
-          <View style={styles.header}>
-            <Text style={styles.hello}>Hello there 👋</Text>
-            <Text style={styles.title}>My Pets 🐾</Text>
-            <Text style={styles.subtitle}>Your little furry family</Text>
-          </View>
-        }
-        ListEmptyComponent={
-          <View style={styles.empty}>
-            <View style={styles.emptyIcon}>
-              <Ionicons name="paw" size={46} color={colors.primary} />
+      {loading && pets.length === 0 ? (
+        <View style={styles.center}>
+          <ActivityIndicator size="large" color={colors.primary} />
+        </View>
+      ) : (
+        <FlatList
+          data={pets}
+          keyExtractor={(item) => item.id}
+          renderItem={({ item }) => (
+            <PetCard pet={item} onPress={handlePetPress} />
+          )}
+          ListHeaderComponent={
+            <View style={styles.header}>
+              <Text style={styles.hello}>Hello there 👋</Text>
+              <Text style={styles.title}>My Pets 🐾</Text>
+              <Text style={styles.subtitle}>Your little furry family</Text>
             </View>
-            <Text style={styles.emptyTitle}>No pets yet 🐾</Text>
-            <Text style={styles.emptyText}>
-              Tap “Add Pet” to add your first furry friend.
-            </Text>
-          </View>
-        }
-        refreshing={loading}
-        onRefresh={refreshPets}
-        contentContainerStyle={styles.list}
-        showsVerticalScrollIndicator={false}
-      />
+          }
+          ListEmptyComponent={
+            <View style={styles.empty}>
+              <View style={styles.emptyIcon}>
+                <Ionicons name="paw" size={46} color={colors.primary} />
+              </View>
+              <Text style={styles.emptyTitle}>No pets yet 🐾</Text>
+              <Text style={styles.emptyText}>
+                Tap “Add Pet” to add your first furry friend.
+              </Text>
+            </View>
+          }
+          refreshing={loading}
+          onRefresh={refreshPets}
+          contentContainerStyle={styles.list}
+          showsVerticalScrollIndicator={false}
+        />
+      )}
 
       <TouchableOpacity
         style={styles.fab}

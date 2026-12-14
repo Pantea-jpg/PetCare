@@ -39,6 +39,15 @@ export const styles = StyleSheet.create({
     color: colors.textSecondary,
   },
 
+  // --- بار اول که هنوز لیست نیومده: spinner وسط صفحه ---
+  // (پس‌زمینه نداره تا یاسیِ screen و پنجه‌های PawBackground دیده بشن)
+  center: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: spacing.lg,
+  },
+
   // --- وقتی هنوز پتی نیست ---
   empty: {
     flex: 1,
