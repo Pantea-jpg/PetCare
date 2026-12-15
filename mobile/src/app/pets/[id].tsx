@@ -28,7 +28,6 @@ import { getPetImageUrl } from "../../services/petImages.service";
 import { rescheduleVaccinationReminders } from "../../services/notifications.service";
 import {
   getRemindersEnabled,
-  REMINDERS_KEY,
 } from "../../services/storage.service";
 
 export default function PetDetailsScreen() {
