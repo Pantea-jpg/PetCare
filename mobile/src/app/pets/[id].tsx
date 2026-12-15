@@ -22,9 +22,14 @@ import { calculateAge } from "../../utils/calculateAge";
 import { Pet, Vaccination } from "../../types/models";
 import { styles, vaccStyles } from "../../styles/petDetails.styles";
 import { colors } from "../../theme";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { getVaccinations } from "../../services/vaccinations.service";
 import { getPetImageUrl } from "../../services/petImages.service";
+import { rescheduleVaccinationReminders } from "../../services/notifications.service";
+import {
+  getRemindersEnabled,
+  REMINDERS_KEY,
+} from "../../services/storage.service";
 
 export default function PetDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -114,6 +119,17 @@ export default function PetDetailsScreen() {
         onPress: async () => {
           try {
             await removePet(pet.id);
+
+            try {
+              const remindersEnabled = await getRemindersEnabled();
+
+              if (remindersEnabled) {
+                await rescheduleVaccinationReminders();
+              }
+            } catch (error) {
+              console.error("Failed to update reminders:", error);
+            }
+
             router.back();
           } catch (error) {
             Alert.alert(

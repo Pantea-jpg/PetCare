@@ -18,6 +18,8 @@ import { createVaccination } from "../../../../services/vaccinations.service";
 import PawBackground from "../../../../components/PawBackground";
 import { styles } from "../../../../styles/petForm.styles";
 import { colors } from "../../../../theme";
+import { getRemindersEnabled } from "../../../../services/storage.service";
+import { rescheduleVaccinationReminders } from "../../../../services/notifications.service";
 
 export default function NewVaccinationScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -50,12 +52,31 @@ export default function NewVaccinationScreen() {
         throw new Error(error);
       }
 
-      Alert.alert("Success", "Vaccination added successfully!", [
-        {
-          text: "OK",
-          onPress: () => router.back(),
-        },
-      ]);
+      let reminderError = false;
+
+      try {
+        const remindersEnabled = await getRemindersEnabled();
+
+        if (remindersEnabled) {
+          await rescheduleVaccinationReminders();
+        }
+      } catch (error) {
+        reminderError = true;
+        console.error("Reminder update error:", error);
+      }
+
+      Alert.alert(
+        reminderError ? "Vaccination saved" : "Success",
+        reminderError
+          ? "Vaccination was added, but reminders could not be updated."
+          : "Vaccination added successfully!",
+        [
+          {
+            text: "OK",
+            onPress: () => router.back(),
+          },
+        ],
+      );
     } catch (error) {
       Alert.alert(
         "Error",
@@ -69,6 +90,7 @@ export default function NewVaccinationScreen() {
   return (
     <View style={styles.screen}>
       <PawBackground />
+
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -79,9 +101,12 @@ export default function NewVaccinationScreen() {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.hero}>
-            <View style={[styles.avatar, { backgroundColor: colors.lilacSoft }]}>
+            <View
+              style={[styles.avatar, { backgroundColor: colors.lilacSoft }]}
+            >
               <Text style={styles.avatarEmoji}>💉</Text>
             </View>
+
             <Text style={styles.title}>Add Vaccination 💉</Text>
             <Text style={styles.subtitle}>Keep their shots up to date</Text>
           </View>
@@ -91,6 +116,7 @@ export default function NewVaccinationScreen() {
               <Text style={styles.label}>
                 Vaccination Name <Text style={styles.required}>*</Text>
               </Text>
+
               <TextInput
                 placeholder="e.g. Rabies"
                 value={name}
@@ -106,6 +132,7 @@ export default function NewVaccinationScreen() {
                 <Text style={styles.label}>
                   Date Given <Text style={styles.required}>*</Text>
                 </Text>
+
                 <TextInput
                   placeholder="YYYY-MM-DD"
                   value={dateGiven}
@@ -117,6 +144,7 @@ export default function NewVaccinationScreen() {
 
               <View style={[styles.field, styles.half]}>
                 <Text style={styles.label}>Next Due Date</Text>
+
                 <TextInput
                   placeholder="YYYY-MM-DD"
                   value={nextDueDate}
@@ -135,6 +163,7 @@ export default function NewVaccinationScreen() {
             style={[styles.button, loading && styles.buttonDisabled]}
           >
             <Ionicons name="medkit-outline" size={18} color={colors.white} />
+
             <Text style={styles.buttonText}>
               {loading ? "Adding..." : "Add Vaccination"}
             </Text>

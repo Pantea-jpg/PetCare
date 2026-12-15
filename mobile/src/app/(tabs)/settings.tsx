@@ -15,8 +15,11 @@ import PawBackground from "../../components/PawBackground";
 import { styles, switchColors } from "../../styles/settings.styles";
 import { colors } from "../../theme";
 import { REMINDERS_KEY } from "../../services/storage.service";
-
-
+import {
+  requestNotificationPermission,
+  cancelAllNotifications,
+  rescheduleVaccinationReminders,
+} from "../../services/notifications.service";
 
 export default function SettingsScreen() {
   const [remindersEnabled, setRemindersEnabled] = useState(true);
@@ -41,22 +44,57 @@ export default function SettingsScreen() {
   }, []);
 
   const toggleReminders = async (value: boolean) => {
-    setRemindersEnabled(value);
-
     try {
-      await AsyncStorage.setItem(REMINDERS_KEY, JSON.stringify(value));
+      if (value) {
+        const granted = await requestNotificationPermission();
+
+        if (!granted) {
+          setRemindersEnabled(false);
+
+          await AsyncStorage.setItem(REMINDERS_KEY, JSON.stringify(false));
+
+          Alert.alert(
+            "Permission required",
+            "Please allow notifications in your device settings to enable reminders.",
+          );
+
+          return;
+        }
+
+        setRemindersEnabled(true);
+
+        await AsyncStorage.setItem(REMINDERS_KEY, JSON.stringify(true));
+
+        await rescheduleVaccinationReminders();
+      } else {
+        setRemindersEnabled(false);
+
+        await AsyncStorage.setItem(REMINDERS_KEY, JSON.stringify(false));
+
+        await cancelAllNotifications();
+      }
     } catch (error) {
-      console.error("Error saving settings:", error);
-      Alert.alert("Error", "Could not save reminder settings.");
+      console.error("Error updating reminders:", error);
+
+      Alert.alert("Error", "Could not update reminder settings.");
     }
   };
 
   const handleLogout = async () => {
-    const { error } = await signOut();
+    try {
+      const { error } = await signOut();
 
-    if (error) {
-      Alert.alert("Logout failed", error);
-      return;
+      if (error) {
+        Alert.alert("Logout failed", error);
+        return;
+      }
+
+      await cancelAllNotifications();
+    } catch (error) {
+      Alert.alert(
+        "Error",
+        error instanceof Error ? error.message : "Logout failed.",
+      );
     }
   };
 

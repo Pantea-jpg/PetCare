@@ -1,10 +1,20 @@
 import { SplashScreen, Stack } from "expo-router";
 import { AuthProvider, useAuth } from "../context/AuthContext";
 import { PetsProvider } from "../context/PetContext";
+import * as Notifications from "expo-notifications";
 
 // اسپلش‌اسکرین (لوگوی اول اپ) رو نگه دار تا وقتی بفهمیم کاربر لاگین هست یا نه.
 // بدون این، یه لحظه صفحه‌ی login دیده می‌شه و بعد می‌پره.
 SplashScreen.preventAutoHideAsync();
+
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldPlaySound: true,
+    shouldSetBadge: false,
+    shouldShowBanner: true,
+    shouldShowList: true,
+  }),
+});
 
 // فایل _layout.tsx ریشه، اولین چیزیه که Expo Router اجرا می‌کنه و دور همه‌ی صفحه‌ها می‌پیچه.
 // پس AuthProvider رو اینجا می‌ذاریم تا همه‌ی صفحه‌ها به useAuth() دسترسی داشته باشن.
