@@ -105,3 +105,61 @@ create index vaccinations_pet_id_idx on public.vaccinations (pet_id);
 create index vaccinations_next_due_idx on public.vaccinations (next_due_date);
 
 grant select, insert, update, delete on public.vaccinations to authenticated;
+
+-- ============================================================
+-- Pet images (Supabase Storage)
+-- Bucket "pet-images": every user uploads into their own folder:
+--   <user_id>/<file name>.jpg
+-- pets.image_path stores that path (not the full URL).
+--
+-- The bucket is public for reading: the app shows an image with
+-- getPublicUrl() (no extra request). The path holds a random uuid,
+-- so nobody can guess another user's image URL.
+-- Writing (upload / replace / delete) is only allowed in your own folder.
+-- ============================================================
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'pet-images',
+  'pet-images',
+  true,
+  5242880,  -- 5 MB
+  array['image/jpeg', 'image/png', 'image/webp', 'image/heic']
+)
+on conflict (id) do nothing;
+
+-- (storage.foldername(name))[1] = first folder in the path = the user id
+create policy "Users can view their own pet images"
+on storage.objects for select
+to authenticated
+using (
+  bucket_id = 'pet-images'
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+);
+
+create policy "Users can upload pet images to their own folder"
+on storage.objects for insert
+to authenticated
+with check (
+  bucket_id = 'pet-images'
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+);
+
+create policy "Users can update their own pet images"
+on storage.objects for update
+to authenticated
+using (
+  bucket_id = 'pet-images'
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+)
+with check (
+  bucket_id = 'pet-images'
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+);
+
+create policy "Users can delete their own pet images"
+on storage.objects for delete
+to authenticated
+using (
+  bucket_id = 'pet-images'
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+);

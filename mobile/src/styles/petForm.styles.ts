@@ -39,6 +39,32 @@ export const styles = StyleSheet.create({
   avatarEmoji: {
     fontSize: 44,
   },
+  // عکس انتخاب‌شده، کل دایره‌ی آواتار رو پر می‌کنه (حاشیه‌ی سفید از خود avatar می‌آد)
+  avatarImage: {
+    width: "100%",
+    height: "100%",
+    borderRadius: radius.full,
+  },
+  // دکمه‌ی کوچیک دوربین گوشه‌ی آواتار: نشون می‌ده آواتار قابل‌لمسه
+  avatarBadge: {
+    position: "absolute",
+    right: -4,
+    bottom: -4,
+    width: 32,
+    height: 32,
+    borderRadius: radius.full,
+    backgroundColor: colors.accent,
+    borderWidth: 3,
+    borderColor: colors.white,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  photoHint: {
+    fontSize: 13,
+    fontWeight: "500",
+    color: colors.primary,
+    marginTop: spacing.xs,
+  },
   title: {
     fontSize: 24,
     lineHeight: 30,

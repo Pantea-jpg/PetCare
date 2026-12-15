@@ -37,6 +37,12 @@ export const styles = StyleSheet.create({
   avatarEmoji: {
     fontSize: 56,
   },
+  // عکس پت، کل دایره‌ی آواتار رو پر می‌کنه
+  avatarImage: {
+    width: "100%",
+    height: "100%",
+    borderRadius: radius.full,
+  },
   name: {
     fontSize: 28,
     lineHeight: 34,

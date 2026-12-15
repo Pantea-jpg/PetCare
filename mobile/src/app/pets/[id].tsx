@@ -1,4 +1,9 @@
-import { router, Stack, useFocusEffect, useLocalSearchParams } from "expo-router";
+import {
+  router,
+  Stack,
+  useFocusEffect,
+  useLocalSearchParams,
+} from "expo-router";
 import {
   ActivityIndicator,
   Alert,
@@ -6,6 +11,7 @@ import {
   Text,
   TouchableOpacity,
   View,
+  Image,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { usePets } from "../../context/PetContext";
@@ -18,6 +24,7 @@ import { styles, vaccStyles } from "../../styles/petDetails.styles";
 import { colors } from "../../theme";
 import { useCallback, useEffect, useState } from "react";
 import { getVaccinations } from "../../services/vaccinations.service";
+import { getPetImageUrl } from "../../services/petImages.service";
 
 export default function PetDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -92,6 +99,9 @@ export default function PetDetailsScreen() {
     );
   }
 
+  const look = SPECIES_LOOK[pet.species];
+  const imageUrl = pet.image_path ? getPetImageUrl(pet.image_path) : null;
+
   const handleDelete = () => {
     Alert.alert("Delete pet", `Are you sure you want to delete ${pet.name}?`, [
       {
@@ -127,15 +137,16 @@ export default function PetDetailsScreen() {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.hero}>
-            <View
-              style={[
-                styles.avatar,
-                { backgroundColor: SPECIES_LOOK[pet.species].bg },
-              ]}
-            >
-              <Text style={styles.avatarEmoji}>
-                {SPECIES_LOOK[pet.species].emoji}
-              </Text>
+            <View style={[styles.avatar, { backgroundColor: look.bg }]}>
+              {imageUrl ? (
+                <Image
+                  source={{ uri: imageUrl }}
+                  style={styles.avatarImage}
+                  resizeMode="cover"
+                />
+              ) : (
+                <Text style={styles.avatarEmoji}>{look.emoji}</Text>
+              )}
             </View>
             <Text style={styles.name}>{pet.name} 🐾</Text>
             <View style={styles.chip}>
