@@ -40,7 +40,7 @@ export default function PawBackground() {
 
   return (
     // pointerEvents="none": پنجه‌ها هیچ لمسی رو نمی‌گیرن و فرم زیرشون کار می‌کنه
-    <View style={StyleSheet.absoluteFill} pointerEvents="none">
+    <View style={styles.container} pointerEvents="none">
       {TRAILS.map((trail, index) => (
         <PawTrail key={index} trail={trail} width={width} height={height} />
       ))}
@@ -125,6 +125,10 @@ function PawTrail({ trail, width, height }: { trail: Trail; width: number; heigh
 }
 
 const styles = StyleSheet.create({
+  container: {
+    ...StyleSheet.absoluteFill,
+    overflow: "hidden", // پنجه‌های بیرون از لبه، صفحه رو (روی وب) پهن‌تر نکنن
+  },
   paw: {
     position: "absolute",
   },

@@ -81,6 +81,54 @@ export const styles = StyleSheet.create({
     maxWidth: 260,
   },
 
+  // --- وقتی لیست نیومده: دکمه‌ی Try Again (هم‌شکل تب Diary) ---
+  retryButton: {
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 48,
+    marginTop: spacing.sm,
+    paddingHorizontal: spacing.lg,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.lilac,
+    backgroundColor: colors.primarySoft,
+  },
+  retryText: {
+    fontSize: 15,
+    fontWeight: "600",
+    color: colors.primary,
+  },
+
+  // --- وقتی لیست هست ولی refresh خطا داده: نوار خطا زیر هدر ---
+  // فاصله‌ی کناری نداره، چون list خودش padding داره (هم‌تراز با کارت‌ها)
+  errorBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    marginBottom: spacing.xs,
+    paddingLeft: spacing.md,
+    paddingRight: spacing.xs,
+    borderRadius: radius.md,
+    backgroundColor: colors.errorSoft,
+  },
+  errorBannerText: {
+    flex: 1,
+    paddingVertical: 12,
+    fontSize: 13,
+    lineHeight: 18,
+    color: colors.error,
+  },
+  errorBannerButton: {
+    justifyContent: "center",
+    minHeight: 44, // اندازه‌ی مناسب برای لمس با انگشت
+    paddingHorizontal: 12,
+  },
+  errorBannerButtonText: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: colors.error,
+  },
+
   // --- دکمه‌ی شناور Add Pet ---
   fab: {
     position: "absolute",

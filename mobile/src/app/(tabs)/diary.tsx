@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import {
   View,
   Text,
@@ -64,7 +64,6 @@ export default function DiaryScreen() {
     }, [fetchDiaryEntries]),
   );
 
-  // نمایش حالت بارگذاری اولیه
   if (loading && entries.length === 0) {
     return (
       <SafeAreaView style={styles.screen} edges={["top"]}>
@@ -78,7 +77,6 @@ export default function DiaryScreen() {
     );
   }
 
-  // نمایش خطا
   if (error && entries.length === 0) {
     return (
       <SafeAreaView style={styles.screen} edges={["top"]}>

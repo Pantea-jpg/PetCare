@@ -1,12 +1,14 @@
 import { useLocalSearchParams, router, Stack } from "expo-router";
+
 import { ActivityIndicator, Alert, Text, View } from "react-native";
+
 import { Ionicons } from "@expo/vector-icons";
 
 import { usePets } from "../../../context/PetContext";
-import PetForm, {
-  PetFormImage,
-  PetFormValues,
-} from "../../../components/pet/PetForm";
+
+import PetForm, { PetFormValues } from "../../../components/pet/PetForm";
+
+
 
 import {
   uploadPetImage,
@@ -16,6 +18,7 @@ import {
 
 import { styles } from "../../../styles/petDetails.styles";
 import { colors } from "../../../theme";
+import { SelectedImage } from "../../../hooks/useImagePicker";
 
 export default function EditPetScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -39,6 +42,7 @@ export default function EditPetScreen() {
         <View style={styles.stateIcon}>
           <Ionicons name="paw" size={44} color={colors.lilac} />
         </View>
+
         <Text style={styles.stateText}>Pet not found 🐾</Text>
       </View>
     );
@@ -46,13 +50,15 @@ export default function EditPetScreen() {
 
   const handleEditPet = async (
     values: PetFormValues,
-    image: PetFormImage | null,
+    image: SelectedImage | null,
   ) => {
     const oldImagePath = pet.image_path;
+
     let newImagePath = oldImagePath;
     let uploadedImagePath: string | null = null;
 
     try {
+      // Upload the new image if one was selected.
       if (image) {
         const { data, error } = await uploadPetImage(image.uri, image.mimeType);
 
@@ -64,11 +70,13 @@ export default function EditPetScreen() {
         uploadedImagePath = data;
       }
 
+      // Update pet information in the database.
       await editPet(pet.id, {
         ...values,
         image_path: newImagePath,
       });
     } catch (error) {
+      // If updating the pet fails, remove the newly uploaded image.
       if (uploadedImagePath) {
         try {
           const cleanup = await deletePetImage(uploadedImagePath);
@@ -84,11 +92,13 @@ export default function EditPetScreen() {
       throw error;
     }
 
+    // Delete the old image only after the pet update succeeds.
     let oldImageDeleteError: string | null = null;
 
     if (image && oldImagePath && oldImagePath !== newImagePath) {
       try {
         const result = await deletePetImage(oldImagePath);
+
         oldImageDeleteError = result.error;
       } catch (error) {
         oldImageDeleteError =

@@ -12,7 +12,6 @@ import {
 } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
-import * as ImagePicker from "expo-image-picker";
 
 import OptionPicker from "../ui/OptionPicker";
 import PawBackground from "../PawBackground";
@@ -21,11 +20,7 @@ import { styles } from "../../styles/petForm.styles";
 import { colors } from "../../theme";
 import { Species, Gender, SPECIES, GENDERS, NewPet } from "../../types/models";
 import { router } from "expo-router";
-
-export interface PetFormImage {
-  uri: string;
-  mimeType: string;
-}
+import { SelectedImage, useImagePicker } from "../../hooks/useImagePicker";
 
 export type PetFormValues = Omit<NewPet, "image_path">;
 
@@ -36,7 +31,7 @@ interface PetFormProps {
   buttonText: string;
   onSubmit: (
     values: PetFormValues,
-    image: PetFormImage | null,
+    image: SelectedImage | null,
   ) => Promise<void>;
 }
 
@@ -61,77 +56,9 @@ export default function PetForm({
   );
   const [notes, setNotes] = useState(initialValues?.notes ?? "");
 
-  const [image, setImage] = useState<PetFormImage | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const pickImage = async () => {
-    try {
-      const permission =
-        await ImagePicker.requestMediaLibraryPermissionsAsync();
-
-      if (!permission.granted) {
-        Alert.alert(
-          "Permission required",
-          "Please allow access to your photo library to select a pet picture.",
-        );
-        return;
-      }
-
-      const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ["images"],
-        allowsEditing: true,
-        aspect: [1, 1],
-        quality: 0.8,
-      });
-
-      if (!result.canceled) {
-        const asset = result.assets[0];
-
-        setImage({
-          uri: asset.uri,
-          mimeType: asset.mimeType ?? "image/jpeg",
-        });
-      }
-    } catch (error) {
-      Alert.alert(
-        "Error",
-        "Could not open your photo library. Please try again.",
-      );
-      console.error("Image picker error:", error);
-    }
-  };
-
-  const takePhoto = async () => {
-    try {
-      const permission = await ImagePicker.requestCameraPermissionsAsync();
-
-      if (!permission.granted) {
-        Alert.alert(
-          "Permission required",
-          "Please allow camera access to take a picture of your pet.",
-        );
-        return;
-      }
-
-      const result = await ImagePicker.launchCameraAsync({
-        allowsEditing: true,
-        aspect: [1, 1],
-        quality: 0.8,
-      });
-
-      if (!result.canceled) {
-        const asset = result.assets[0];
-
-        setImage({
-          uri: asset.uri,
-          mimeType: asset.mimeType ?? "image/jpeg",
-        });
-      }
-    } catch (error) {
-      Alert.alert("Error", "Could not open the camera. Please try again.");
-      console.error("Camera error:", error);
-    }
-  };
+  const { image, setImage, pickImage, takePhoto } = useImagePicker([1, 1]);
 
   const showImageOptions = () => {
     Alert.alert("Pet Picture", "Choose an option", [

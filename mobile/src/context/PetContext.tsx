@@ -39,6 +39,7 @@ export function PetsProvider({ children }: PetsProviderProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Load pets and manage only loading-related errors.
   const refreshPets = async () => {
     try {
       setLoading(true);
@@ -62,69 +63,38 @@ export function PetsProvider({ children }: PetsProviderProps) {
     }
   };
 
-
+  // Add a new pet.
   const addPet = async (pet: NewPet) => {
-    try {
-      setError(null);
+    const { error } = await createPet(pet);
 
-      const { error } = await createPet(pet);
-
-      if (error) {
-        setError(error);
-        throw new Error(error);
-      }
-
-      await refreshPets();
-    } catch (err) {
-      const message = err instanceof Error ? err.message : "Failed to add pet";
-
-      setError(message);
-      throw err;
+    if (error) {
+      throw new Error(error);
     }
+
+    await refreshPets();
   };
 
+  // Update an existing pet.
   const editPet = async (id: string, updates: PetUpdate) => {
-    try {
-      setError(null);
+    const { error } = await updatePet(id, updates);
 
-      const { error } = await updatePet(id, updates);
-
-      if (error) {
-        setError(error);
-        throw new Error(error);
-      }
-
-      await refreshPets();
-    } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Failed to update pet";
-
-      setError(message);
-      throw err;
+    if (error) {
+      throw new Error(error);
     }
+
+    await refreshPets();
   };
 
+  // Delete an existing pet.
   const removePet = async (id: string) => {
-    try {
-      setError(null);
+    const { error } = await deletePet(id);
 
-      const { error } = await deletePet(id);
-
-      if (error) {
-        setError(error);
-        throw new Error(error);
-      }
-
-      await refreshPets();
-    } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Failed to delete pet";
-
-      setError(message);
-      throw err;
+    if (error) {
+      throw new Error(error);
     }
-  };
 
+    await refreshPets();
+  };
 
   useEffect(() => {
     if (session) {

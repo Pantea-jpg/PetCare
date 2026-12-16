@@ -1,40 +1,61 @@
 import { Alert } from "react-native";
 import { router } from "expo-router";
 
-import PetForm, {
-  PetFormImage,
-  PetFormValues,
-} from "../../components/pet/PetForm";
+import PetForm, { PetFormValues } from "../../components/pet/PetForm";
 
 import { usePets } from "../../context/PetContext";
 import { NewPet } from "../../types/models";
-import { uploadPetImage } from "../../services/petImages.service";
+
+import {
+  uploadPetImage,
+  deletePetImage,
+} from "../../services/petImages.service";
+import { SelectedImage } from "../../hooks/useImagePicker";
 
 export default function NewPetScreen() {
   const { addPet } = usePets();
 
   const handleAddPet = async (
     values: PetFormValues,
-    image: PetFormImage | null,
+    image: SelectedImage | null,
   ) => {
-    let imagePath: string | null = null;
+    let uploadedImagePath: string | null = null;
 
-    if (image) {
-      const { data, error } = await uploadPetImage(image.uri, image.mimeType);
+    try {
+      if (image) {
+        const { data, error } = await uploadPetImage(image.uri, image.mimeType);
 
-      if (error) {
-        throw new Error(error);
+        if (error || !data) {
+          throw new Error(error || "Couldn't upload pet image.");
+        }
+
+        uploadedImagePath = data;
       }
 
-      imagePath = data;
+      const newPet: NewPet = {
+        ...values,
+        image_path: uploadedImagePath,
+      };
+
+      await addPet(newPet);
+    } catch (error) {
+      if (uploadedImagePath) {
+        try {
+          const cleanup = await deletePetImage(uploadedImagePath);
+
+          if (cleanup.error) {
+            console.error(
+              "Failed to clean up uploaded pet image:",
+              cleanup.error,
+            );
+          }
+        } catch (cleanupError) {
+          console.error("Pet image cleanup error:", cleanupError);
+        }
+      }
+
+      throw error;
     }
-
-    const newPet: NewPet = {
-      ...values,
-      image_path: imagePath,
-    };
-
-    await addPet(newPet);
 
     Alert.alert("Success", "Your pet has been added successfully!", [
       {

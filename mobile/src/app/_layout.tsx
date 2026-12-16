@@ -1,6 +1,7 @@
 import { SplashScreen, Stack } from "expo-router";
 import { AuthProvider, useAuth } from "../context/AuthContext";
 import { PetsProvider } from "../context/PetContext";
+import { colors } from "../theme";
 import * as Notifications from "expo-notifications";
 
 // اسپلش‌اسکرین (لوگوی اول اپ) رو نگه دار تا وقتی بفهمیم کاربر لاگین هست یا نه.
@@ -46,6 +47,19 @@ function RootNavigator() {
         <Stack.Screen name="(tabs)" />
         {/* صفحه‌های pets هم فقط برای کاربر لاگین‌شده‌ان؛ هدرشون رو pets/_layout.tsx می‌سازه */}
         <Stack.Screen name="pets" />
+        {/* این صفحه layout جدا نداره، پس هدرش اینجا تنظیم می‌شه (هم‌شکل هدر pets) */}
+        <Stack.Screen
+          name="diary/new"
+          options={{
+            headerShown: true,
+            title: "Add Memory",
+            headerBackButtonDisplayMode: "minimal",
+            headerStyle: { backgroundColor: colors.background },
+            headerTintColor: colors.primary,
+            headerTitleStyle: { color: colors.text, fontWeight: "700" },
+            headerShadowVisible: false,
+          }}
+        />
       </Stack.Protected>
 
       <Stack.Protected guard={!session}>
