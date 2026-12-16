@@ -26,9 +26,7 @@ import { useCallback, useState } from "react";
 import { getVaccinations } from "../../services/vaccinations.service";
 import { getPetImageUrl } from "../../services/petImages.service";
 import { rescheduleVaccinationReminders } from "../../services/notifications.service";
-import {
-  getRemindersEnabled,
-} from "../../services/storage.service";
+import { getRemindersEnabled } from "../../services/storage.service";
 
 export default function PetDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -237,6 +235,15 @@ export default function PetDetailsScreen() {
               <Text style={vaccStyles.addButtonText}>Add Vaccination</Text>
             </TouchableOpacity>
           </View>
+
+          <TouchableOpacity
+            onPress={() => router.push(`/pets/${pet.id}/edit`)}
+            activeOpacity={0.8}
+            style={styles.editButton}
+          >
+            <Ionicons name="create-outline" size={19} color={colors.primary} />
+            <Text style={styles.editText}>Edit Pet</Text>
+          </TouchableOpacity>
 
           <TouchableOpacity
             onPress={handleDelete}

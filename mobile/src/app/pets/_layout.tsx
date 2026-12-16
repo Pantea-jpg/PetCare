@@ -19,6 +19,7 @@ export default function PetsLayout() {
     >
       <Stack.Screen name="new" options={{ title: "Add Pet" }} />
       <Stack.Screen name="[id]" options={{ title: "Pet Details" }} />
+      <Stack.Screen name="[id]/edit" options={{ title: "Edit Pet" }} />
       <Stack.Screen
         name="[id]/vaccinations/new"
         options={{ title: "Add Vaccination" }}

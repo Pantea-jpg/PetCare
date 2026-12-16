@@ -82,6 +82,25 @@ export const styles = StyleSheet.create({
     marginBottom: spacing.xs,
   },
 
+  // --- دکمه‌ی ویرایش: یاسی ملایم، تا با حذف (قرمز) اشتباه نشه ---
+  editButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: spacing.sm,
+    minHeight: 52,
+    marginTop: spacing.sm,
+    borderRadius: radius.md,
+    backgroundColor: colors.primarySoft,
+    borderWidth: 1,
+    borderColor: colors.lilac,
+  },
+  editText: {
+    color: colors.primary,
+    fontSize: 16,
+    fontWeight: "500",
+  },
+
   // --- دکمه‌ی حذف: قرمز ملایم، نه خیلی ترسناک ---
   deleteButton: {
     flexDirection: "row",
@@ -89,7 +108,6 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     gap: spacing.sm,
     minHeight: 52,
-    marginTop: spacing.sm,
     borderRadius: radius.md,
     backgroundColor: colors.errorSoft,
     borderWidth: 1,
