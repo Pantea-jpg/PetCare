@@ -163,3 +163,63 @@ using (
   bucket_id = 'pet-images'
   and (storage.foldername(name))[1] = (select auth.uid())::text
 );
+
+-- ============================================================
+-- Pet Diary: each row is one memory of one pet.
+-- image_path points to a file in the "pet-images" bucket
+-- (same bucket and same policies as the pet photos above).
+-- ============================================================
+create table public.diary_entries (
+  id          uuid primary key default gen_random_uuid(),
+  user_id     uuid not null default auth.uid()
+              references auth.users (id) on delete cascade,
+  pet_id      uuid not null
+              references public.pets (id) on delete cascade,  -- delete pet => its diary goes too
+  title       text not null check (length(trim(title)) > 0),
+  description text,
+  entry_date  date not null default current_date,
+  mood        text check (mood in ('happy', 'playful', 'sleepy', 'hungry', 'sad', 'grumpy')),
+  image_path  text,
+  created_at  timestamptz not null default now()
+);
+
+alter table public.diary_entries enable row level security;
+
+create policy "Users can view their own diary entries"
+on public.diary_entries for select
+to authenticated
+using ( (select auth.uid()) = user_id );
+
+-- Insert/update: the row must be yours AND the pet must be yours.
+create policy "Users can add diary entries to their own pets"
+on public.diary_entries for insert
+to authenticated
+with check (
+  (select auth.uid()) = user_id
+  and exists (
+    select 1 from public.pets
+    where pets.id = pet_id and pets.user_id = (select auth.uid())
+  )
+);
+
+create policy "Users can update their own diary entries"
+on public.diary_entries for update
+to authenticated
+using ( (select auth.uid()) = user_id )
+with check (
+  (select auth.uid()) = user_id
+  and exists (
+    select 1 from public.pets
+    where pets.id = pet_id and pets.user_id = (select auth.uid())
+  )
+);
+
+create policy "Users can delete their own diary entries"
+on public.diary_entries for delete
+to authenticated
+using ( (select auth.uid()) = user_id );
+
+create index diary_entries_user_id_idx on public.diary_entries (user_id);
+create index diary_entries_pet_date_idx on public.diary_entries (pet_id, entry_date desc);
+
+grant select, insert, update, delete on public.diary_entries to authenticated;

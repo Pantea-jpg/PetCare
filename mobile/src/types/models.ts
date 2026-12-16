@@ -78,3 +78,39 @@ export interface Reminder {
   nextDueDate: string;
   daysRemaining: number;
 }
+
+export type Mood = "happy" | "playful" | "sleepy" | "hungry" | "sad" | "grumpy";
+
+export interface DiaryEntry {
+  id: string;
+  user_id: string;
+  pet_id: string;
+  title: string;
+  description: string | null;
+  entry_date: string;
+  mood: Mood | null;
+  image_path: string | null;
+  created_at: string;
+}
+
+export interface NewDiaryEntry {
+  pet_id: string;
+  title: string;
+  entry_date: string;
+  description?: string | null;
+  mood?: Mood | null;
+  image_path?: string | null;
+}
+
+export const MOODS: {
+  value: Mood;
+  label: string;
+  emoji: string;
+}[] = [
+  { value: "happy", label: "Happy", emoji: "😊" },
+  { value: "playful", label: "Playful", emoji: "🐾" },
+  { value: "sleepy", label: "Sleepy", emoji: "😴" },
+  { value: "hungry", label: "Hungry", emoji: "🍖" },
+  { value: "sad", label: "Sad", emoji: "😢" },
+  { value: "grumpy", label: "Grumpy", emoji: "😾" },
+];

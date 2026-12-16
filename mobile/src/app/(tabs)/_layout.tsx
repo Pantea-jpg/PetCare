@@ -33,7 +33,7 @@ export default function TabsLayout() {
         name="reminders"
         options={{
           title: "Reminders",
-          headerShown: false, // هدر کیوت خودش رو داره
+          headerShown: false,
           tabBarIcon: ({ color, size }) => (
             <Ionicons
               name="notifications-outline"
@@ -44,10 +44,20 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
+        name="diary"
+        options={{
+          title: "Pet Diary",
+          headerShown: false,
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="book-outline" color={color as string} size={size} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="settings"
         options={{
           title: "Settings",
-          headerShown: false, // هدر خودش رو داره (مثل Reminders)
+          headerShown: false,
           tabBarIcon: ({ color, size }) => (
             <Ionicons
               name="settings-outline"
