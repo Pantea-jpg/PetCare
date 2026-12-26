@@ -22,14 +22,16 @@ export const styles = StyleSheet.create({
     marginBottom: spacing.md,
     gap: spacing.xs,
   },
-  hello: {
-    fontSize: 14,
-    fontWeight: "500",
-    color: colors.primary,
-  },
   title: {
     fontSize: 28,
     lineHeight: 34,
+    fontWeight: "600",
+    color: colors.text,
+  },
+  // وقتی داشبورد بالاشه، My Pets دیگه عنوان صفحه نیست، عنوان یه بخشه
+  sectionTitle: {
+    fontSize: 20,
+    lineHeight: 26,
     fontWeight: "600",
     color: colors.text,
   },

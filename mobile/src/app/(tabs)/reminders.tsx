@@ -12,6 +12,7 @@ import PawBackground from "../../components/PawBackground";
 import { styles } from "../../styles/reminders.styles";
 import { colors } from "../../theme";
 import { useFocusEffect } from "expo-router";
+import { calculateDaysRemaining } from "../../utils/date";
 import { REMINDERS_KEY } from "../../services/storage.service";
 
 export default function RemindersScreen() {
@@ -21,22 +22,6 @@ export default function RemindersScreen() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [remindersEnabled, setRemindersEnabled] = useState(true);
-
-  const calculateDaysRemaining = (date: string): number => {
-    const [year, month, day] = date.split("-").map(Number);
-
-    const dueDate = Date.UTC(year, month - 1, day);
-
-    const today = new Date();
-
-    const todayDate = Date.UTC(
-      today.getFullYear(),
-      today.getMonth(),
-      today.getDate(),
-    );
-
-    return Math.round((dueDate - todayDate) / (1000 * 60 * 60 * 24));
-  };
 
   const fetchReminders = async () => {
     try {

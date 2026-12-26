@@ -9,22 +9,37 @@ import {
 } from "react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
-
 import { Ionicons } from "@expo/vector-icons";
 
 import PetCard from "../../components/pet/PetCard";
 import PawBackground from "../../components/PawBackground";
 
 import { usePets } from "../../context/PetContext";
+import { useAuth } from "../../context/AuthContext";
 
 import { styles } from "../../styles/myPets.styles";
 import { colors } from "../../theme";
+import DashboardSummary from "../../components/ui/DashboardSummary";
+import { useDashboard } from "../../hooks/useDashboard";
 
 export default function MyPetsScreen() {
   const { pets, loading, error, refreshPets } = usePets();
+  const { session } = useAuth();
+
+  const {
+    vaccinations,
+    diaryEntries,
+    loading: dashboardLoading,
+    error: dashboardError,
+    refresh: refreshDashboard,
+  } = useDashboard();
 
   const handlePetPress = (id: string) => {
     router.push(`/pets/${id}`);
+  };
+
+  const refreshAll = async () => {
+    await Promise.all([refreshPets(), refreshDashboard()]);
   };
 
   const renderError = () => (
@@ -44,7 +59,7 @@ export default function MyPetsScreen() {
       </Text>
 
       <TouchableOpacity
-        onPress={refreshPets}
+        onPress={refreshAll}
         activeOpacity={0.8}
         style={styles.retryButton}
       >
@@ -70,10 +85,23 @@ export default function MyPetsScreen() {
           )}
           ListHeaderComponent={
             <View>
-              <View style={styles.header}>
-                <Text style={styles.hello}>Hello there 👋</Text>
+              {pets.length > 0 && (
+                <DashboardSummary
+                  name={session?.user.user_metadata?.name || "there"}
+                  pets={pets}
+                  vaccinations={vaccinations}
+                  diaryEntries={diaryEntries}
+                  loading={dashboardLoading}
+                  error={dashboardError}
+                />
+              )}
 
-                <Text style={styles.title}>My Pets 🐾</Text>
+              <View style={styles.header}>
+                <Text
+                  style={pets.length > 0 ? styles.sectionTitle : styles.title}
+                >
+                  My Pets 🐾
+                </Text>
 
                 <Text style={styles.subtitle}>Your little furry family</Text>
               </View>
@@ -84,7 +112,7 @@ export default function MyPetsScreen() {
                   <Text style={styles.errorBannerText}>{error}</Text>
 
                   <TouchableOpacity
-                    onPress={refreshPets}
+                    onPress={refreshAll}
                     activeOpacity={0.8}
                     style={styles.errorBannerButton}
                   >
@@ -111,8 +139,8 @@ export default function MyPetsScreen() {
               </View>
             )
           }
-          refreshing={loading}
-          onRefresh={refreshPets}
+          refreshing={loading || dashboardLoading}
+          onRefresh={refreshAll}
           contentContainerStyle={styles.list}
           showsVerticalScrollIndicator={false}
         />
