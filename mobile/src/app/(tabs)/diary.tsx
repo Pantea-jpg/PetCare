@@ -1,4 +1,6 @@
 import { useCallback, useState } from "react";
+import { Alert } from "react-native";
+import { deleteDiaryEntry } from "../../services/diary.service";
 import {
   View,
   Text,
@@ -24,6 +26,47 @@ export default function DiaryScreen() {
   const [entries, setEntries] = useState<DiaryEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const handleDeleteEntry = (entry: DiaryEntry) => {
+    Alert.alert(
+      "Delete Memory",
+      "Are you sure you want to delete this memory?",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Delete",
+          style: "destructive",
+          onPress: async () => {
+            try {
+              const { error } = await deleteDiaryEntry(
+                entry.id,
+                entry.image_path,
+              );
+
+              if (error) {
+                throw new Error(error);
+              }
+
+              setEntries((currentEntries) =>
+                currentEntries.filter((item) => item.id !== entry.id),
+              );
+
+              Alert.alert("Success", "Memory deleted successfully.");
+            } catch (error) {
+              console.error("Delete diary entry error:", error);
+
+              Alert.alert(
+                "Error",
+                error instanceof Error
+                  ? error.message
+                  : "Couldn't delete this memory. Please try again.",
+              );
+            }
+          },
+        },
+      ],
+    );
+  };
 
   const fetchDiaryEntries = useCallback(async (isActive?: () => boolean) => {
     try {
@@ -113,7 +156,11 @@ export default function DiaryScreen() {
           const pet = pets.find((p) => p.id === item.pet_id);
 
           return (
-            <DiaryCard entry={item} petName={pet?.name ?? "Unknown pet"} />
+            <DiaryCard
+              entry={item}
+              petName={pet?.name ?? "Unknown pet"}
+              onDelete={handleDeleteEntry}
+            />
           );
         }}
         contentContainerStyle={styles.list}

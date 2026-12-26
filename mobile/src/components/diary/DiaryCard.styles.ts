@@ -64,10 +64,39 @@ export const styles = StyleSheet.create({
     lineHeight: 21,
     color: colors.textSecondary,
   },
+  // ردیف پایین کارت: تاریخ سمت چپ، دکمه‌ی حذف سمت راست
+  footer: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+    marginTop: spacing.xs,
+    paddingTop: spacing.xs,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+    // دکمه خودش ۴۴ پیکسل ارتفاع داره، پس فاصله‌ی پایین کارت رو کمتر می‌کنیم
+    marginBottom: -spacing.sm,
+  },
   date: {
+    flexShrink: 1,
     fontSize: 12,
     lineHeight: 16,
     color: colors.textMuted,
     fontVariant: ["tabular-nums"],
+  },
+  // حذف کار اصلی کارت نیست، پس فقط متن و آیکونه، بدون پس‌زمینه.
+  // ارتفاع ۴۴ برای اینه که با انگشت راحت زده بشه
+  deleteButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.xs,
+    minHeight: 44,
+    paddingHorizontal: spacing.sm,
+    marginRight: -spacing.sm, // متن با لبه‌ی راست بقیه‌ی کارت هم‌تراز بمونه
+  },
+  deleteText: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: colors.error,
   },
 });

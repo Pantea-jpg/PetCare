@@ -79,8 +79,6 @@ export interface Reminder {
   daysRemaining: number;
 }
 
-export type Mood = "happy" | "playful" | "sleepy" | "hungry" | "sad" | "grumpy";
-
 export interface DiaryEntry {
   id: string;
   user_id: string;
@@ -101,6 +99,8 @@ export interface NewDiaryEntry {
   mood?: Mood | null;
   image_path?: string | null;
 }
+
+export type Mood = "happy" | "playful" | "sleepy" | "hungry" | "sad" | "grumpy";
 
 export const MOODS: {
   value: Mood;
