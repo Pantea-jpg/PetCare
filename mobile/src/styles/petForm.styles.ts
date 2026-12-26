@@ -90,13 +90,6 @@ export const styles = StyleSheet.create({
   field: {
     gap: spacing.sm,
   },
-  row: {
-    flexDirection: "row",
-    gap: 12,
-  },
-  half: {
-    flex: 1,
-  },
   label: {
     fontSize: 14,
     fontWeight: "500",

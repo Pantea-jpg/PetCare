@@ -1,32 +1,30 @@
-export const getLocalDate = (): string => {
-  const today = new Date();
+//این نسخه سه کار انجام می‌دهد:
+// - تبدیل تاریخ محلی به متن YYYY-MM-DD
+// - تبدیل متن به شیء Date
+// - نمایش تاریخ به شکل خوانا
 
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0");
+export const getLocalDate = (date: Date = new Date()): string => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
 
   return `${year}-${month}-${day}`;
 };
 
-// Format YYYY-MM-DD for display
-export const formatDiaryDate = (date: string): string => {
-  const [year, month, day] = date.split("-").map(Number);
+export const parseLocalDate = (value: string): Date => {
+  const [year, month, day] = value.split("-").map(Number);
 
-  const parsedDate = new Date(year, month - 1, day);
+  return new Date(year, month - 1, day);
+};
 
-  if (
-    !date ||
-    Number.isNaN(parsedDate.getTime()) ||
-    parsedDate.getFullYear() !== year ||
-    parsedDate.getMonth() !== month - 1 ||
-    parsedDate.getDate() !== day
-  ) {
-    return date;
-  }
+export const formatDiaryDate = (value: string): string => {
+  if (!value) return "";
 
-  return parsedDate.toLocaleDateString(undefined, {
+  const date = parseLocalDate(value);
+
+  return date.toLocaleDateString(undefined, {
     day: "numeric",
-    month: "short",
+    month: "long",
     year: "numeric",
   });
 };

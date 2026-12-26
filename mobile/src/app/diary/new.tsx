@@ -35,6 +35,7 @@ import OptionPicker from "../../components/ui/OptionPicker";
 import PawBackground from "../../components/PawBackground";
 import { getLocalDate } from "../../utils/date";
 import { useImagePicker } from "../../hooks/useImagePicker";
+import DateField from "../../components/ui/DateField";
 
 export default function NewDiaryEntryScreen() {
   const router = useRouter();
@@ -157,7 +158,6 @@ export default function NewDiaryEntryScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          {/* Header */}
           <View style={styles.hero}>
             <View
               style={[styles.avatar, { backgroundColor: colors.lilacSoft }]}
@@ -170,9 +170,7 @@ export default function NewDiaryEntryScreen() {
             <Text style={styles.subtitle}>Save a special moment</Text>
           </View>
 
-          {/* Form */}
           <View style={styles.card}>
-            {/* Pet Selection */}
             <View style={styles.field}>
               <Text style={styles.label}>
                 Pet <Text style={styles.required}>*</Text>
@@ -212,7 +210,6 @@ export default function NewDiaryEntryScreen() {
               )}
             </View>
 
-            {/* Memory Photo */}
             <View style={styles.field}>
               <Text style={styles.label}>Memory Photo</Text>
 
@@ -245,7 +242,6 @@ export default function NewDiaryEntryScreen() {
                 )}
               </TouchableOpacity>
 
-              {/* Photo Actions */}
               <View style={photoStyles.photoActions}>
                 <TouchableOpacity
                   onPress={takePhoto}
@@ -275,7 +271,6 @@ export default function NewDiaryEntryScreen() {
               </View>
             </View>
 
-            {/* Title */}
             <View style={styles.field}>
               <Text style={styles.label}>
                 Title <Text style={styles.required}>*</Text>
@@ -290,22 +285,19 @@ export default function NewDiaryEntryScreen() {
               />
             </View>
 
-            {/* Date */}
             <View style={styles.field}>
               <Text style={styles.label}>
                 Date <Text style={styles.required}>*</Text>
               </Text>
 
-              <TextInput
+              <DateField
                 value={entryDate}
-                onChangeText={setEntryDate}
-                placeholder="YYYY-MM-DD"
-                placeholderTextColor={colors.placeholder}
-                style={styles.input}
+                onChange={setEntryDate}
+                maximumDate={new Date()}
+                placeholder="Select memory date"
               />
             </View>
 
-            {/* Description */}
             <View style={styles.field}>
               <Text style={styles.label}>Description</Text>
 
@@ -320,7 +312,6 @@ export default function NewDiaryEntryScreen() {
               />
             </View>
 
-            {/* Mood */}
             <View style={styles.field}>
               <Text style={styles.label}>Mood</Text>
 

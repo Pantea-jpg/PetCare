@@ -20,6 +20,8 @@ import { styles } from "../../../../styles/petForm.styles";
 import { colors } from "../../../../theme";
 import { getRemindersEnabled } from "../../../../services/storage.service";
 import { rescheduleVaccinationReminders } from "../../../../services/notifications.service";
+import DateField from "../../../../components/ui/DateField";
+import { parseLocalDate } from "../../../../utils/date";
 
 export default function NewVaccinationScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -127,32 +129,31 @@ export default function NewVaccinationScreen() {
               />
             </View>
 
-            <View style={styles.row}>
-              <View style={[styles.field, styles.half]}>
-                <Text style={styles.label}>
-                  Date Given <Text style={styles.required}>*</Text>
-                </Text>
+            <View style={styles.field}>
+              <Text style={styles.label}>
+                Date Given <Text style={styles.required}>*</Text>
+              </Text>
 
-                <TextInput
-                  placeholder="YYYY-MM-DD"
-                  value={dateGiven}
-                  onChangeText={setDateGiven}
-                  style={styles.input}
-                  placeholderTextColor={colors.placeholder}
-                />
-              </View>
+              <DateField
+                value={dateGiven}
+                onChange={setDateGiven}
+                maximumDate={new Date()}
+                placeholder="Select vaccination date"
+              />
+            </View>
 
-              <View style={[styles.field, styles.half]}>
-                <Text style={styles.label}>Next Due Date</Text>
+            <View style={styles.field}>
+              <Text style={styles.label}>Next Due Date</Text>
 
-                <TextInput
-                  placeholder="YYYY-MM-DD"
-                  value={nextDueDate}
-                  onChangeText={setNextDueDate}
-                  style={styles.input}
-                  placeholderTextColor={colors.placeholder}
-                />
-              </View>
+              <DateField
+                value={nextDueDate}
+                onChange={setNextDueDate}
+                minimumDate={
+                  dateGiven ? parseLocalDate(dateGiven) : undefined
+                }
+                placeholder="Select next due date"
+                clearable
+              />
             </View>
           </View>
 
@@ -162,7 +163,7 @@ export default function NewVaccinationScreen() {
             activeOpacity={0.85}
             style={[styles.button, loading && styles.buttonDisabled]}
           >
-            <Ionicons name="medkit-outline" size={18} color={colors.white} />
+            <Ionicons name="medkit-outline" size={18} color={colors.onAccent} />
 
             <Text style={styles.buttonText}>
               {loading ? "Adding..." : "Add Vaccination"}

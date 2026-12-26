@@ -29,7 +29,8 @@
           "photosPermission": "Allow $(PRODUCT_NAME) to access your photos so you can choose a picture for your pet.",
           "cameraPermission": "Allow $(PRODUCT_NAME) to use your camera to take a picture of your pet."
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ],
     "scheme": "petcare"
   }

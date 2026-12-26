@@ -21,6 +21,7 @@ import { colors } from "../../theme";
 import { Species, Gender, SPECIES, GENDERS, NewPet } from "../../types/models";
 import { router } from "expo-router";
 import { SelectedImage, useImagePicker } from "../../hooks/useImagePicker";
+import DateField from "../ui/DateField";
 
 export type PetFormValues = Omit<NewPet, "image_path">;
 
@@ -219,31 +220,29 @@ export default function PetForm({
               />
             </View>
 
-            <View style={styles.row}>
-              <View style={[styles.field, styles.half]}>
-                <Text style={styles.label}>Birth Date</Text>
+            <View style={styles.field}>
+              <Text style={styles.label}>Birth Date</Text>
 
-                <TextInput
-                  placeholder="YYYY-MM-DD"
-                  value={birthDate}
-                  onChangeText={setBirthDate}
-                  style={styles.input}
-                  placeholderTextColor={colors.placeholder}
-                />
-              </View>
+              <DateField
+                value={birthDate}
+                onChange={setBirthDate}
+                maximumDate={new Date()}
+                placeholder="Select birth date"
+                clearable
+              />
+            </View>
 
-              <View style={[styles.field, styles.half]}>
-                <Text style={styles.label}>Weight (kg)</Text>
+            <View style={styles.field}>
+              <Text style={styles.label}>Weight (kg)</Text>
 
-                <TextInput
-                  placeholder="e.g. 4.5"
-                  value={weight}
-                  onChangeText={setWeight}
-                  keyboardType="decimal-pad"
-                  style={styles.input}
-                  placeholderTextColor={colors.placeholder}
-                />
-              </View>
+              <TextInput
+                placeholder="e.g. 4.5"
+                value={weight}
+                onChangeText={setWeight}
+                keyboardType="decimal-pad"
+                style={styles.input}
+                placeholderTextColor={colors.placeholder}
+              />
             </View>
 
             <View style={styles.field}>
