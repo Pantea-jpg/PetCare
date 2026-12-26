@@ -195,6 +195,16 @@ export const vaccStyles = StyleSheet.create({
     color: colors.primary,
     fontVariant: ["tabular-nums"],
   },
+  // دکمه‌ی حذف واکسن: فقط آیکون، ولی ۴۴×۴۴ تا با انگشت راحت زده بشه.
+  // حاشیه‌ی منفی، فضای خالی دور آیکون رو از ارتفاع و لبه‌ی راست سطر کم می‌کنه
+  deleteButton: {
+    width: 44,
+    height: 44,
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: -spacing.sm,
+    marginVertical: -spacing.xs,
+  },
   message: {
     fontSize: 14,
     color: colors.textMuted,

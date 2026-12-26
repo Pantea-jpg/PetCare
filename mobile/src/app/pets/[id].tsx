@@ -4,6 +4,7 @@ import {
   useFocusEffect,
   useLocalSearchParams,
 } from "expo-router";
+import { deleteVaccination } from "../../services/vaccinations.service";
 import {
   ActivityIndicator,
   Alert,
@@ -38,6 +39,62 @@ export default function PetDetailsScreen() {
   const { pets, removePet, loading } = usePets();
 
   const pet: Pet | undefined = pets.find((p) => p.id === id);
+
+  const handleDeleteVaccination = (vaccinationId: string) => {
+    Alert.alert(
+      "Delete Vaccination",
+      "Are you sure you want to delete this vaccination?",
+      [
+        {
+          text: "Cancel",
+          style: "cancel",
+        },
+        {
+          text: "Delete",
+          style: "destructive",
+          onPress: async () => {
+            try {
+              const { error } = await deleteVaccination(vaccinationId);
+
+              if (error) {
+                throw new Error(error);
+              }
+
+              setVaccinations((currentVaccinations) =>
+                currentVaccinations.filter(
+                  (vaccination) => vaccination.id !== vaccinationId,
+                ),
+              );
+
+              try {
+                const remindersEnabled = await getRemindersEnabled();
+
+                if (remindersEnabled) {
+                  await rescheduleVaccinationReminders();
+                }
+              } catch (reminderError) {
+                console.error(
+                  "Error rescheduling vaccination reminders:",
+                  reminderError,
+                );
+              }
+
+              Alert.alert("Success", "Vaccination deleted successfully.");
+            } catch (error) {
+              console.error("Delete vaccination error:", error);
+
+              Alert.alert(
+                "Error",
+                error instanceof Error
+                  ? error.message
+                  : "Couldn't delete this vaccination. Please try again.",
+              );
+            }
+          },
+        },
+      ],
+    );
+  };
 
   useFocusEffect(
     useCallback(() => {
@@ -222,6 +279,18 @@ export default function PetDetailsScreen() {
                       </Text>
                     </View>
                   </View>
+
+                  <TouchableOpacity
+                    onPress={() => handleDeleteVaccination(vaccination.id)}
+                    activeOpacity={0.7}
+                    style={vaccStyles.deleteButton}
+                  >
+                    <Ionicons
+                      name="trash-outline"
+                      size={20}
+                      color={colors.error}
+                    />
+                  </TouchableOpacity>
                 </View>
               ))
             )}
