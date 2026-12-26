@@ -36,7 +36,7 @@ export default function VaccinationCard({
         <Text style={[styles.badgeText, { color: look.text }]}>
           {daysRemaining === 0
             ? "Due today!"
-            : `${daysRemaining} days remaining`}
+            : `${daysRemaining} day${daysRemaining === 1 ? "" : "s"} remaining`}
         </Text>
       </View>
     </View>

@@ -8,7 +8,7 @@ import {
 } from "react";
 import { supabase } from "../services/supabase";
 import { hasNotificationPermission, rescheduleVaccinationReminders } from "../services/notifications.service";
-import { getRemindersEnabled, REMINDERS_KEY } from "../services/storage.service";
+import { getRemindersEnabled } from "../services/storage.service";
 
 interface AuthContextType {
   session: Session | null;

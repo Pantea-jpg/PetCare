@@ -86,6 +86,68 @@ export const styles = StyleSheet.create({
     color: colors.error,
   },
 
+  // --- جستجو (هم‌شکل input فرم‌ها) ---
+  search: {
+    flexDirection: "row",
+    alignItems: "center",
+    minHeight: 48,
+    marginTop: spacing.md,
+    paddingLeft: spacing.md,
+    borderRadius: radius.md,
+    borderWidth: 1.5,
+    borderColor: colors.borderStrong,
+    backgroundColor: colors.surface,
+  },
+  searchInput: {
+    flex: 1,
+    minWidth: 0, // روی وب، input رو مجبور می‌کنه توی کادر جا بشه
+    paddingVertical: 10,
+    paddingHorizontal: spacing.sm,
+    fontSize: 16,
+    color: colors.text,
+  },
+  searchClear: {
+    width: 44,
+    height: 44,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  // --- ردیف چیپ‌ها ---
+  // حاشیه‌ی منفی، ردیف رو تا لبه‌ی صفحه می‌بره تا چیپ‌ها موقع اسکرول وسط راه بریده نشن
+  filterRow: {
+    marginTop: spacing.sm,
+    marginHorizontal: -spacing.lg,
+  },
+  filterRowContent: {
+    gap: spacing.sm,
+    paddingHorizontal: spacing.lg,
+  },
+
+  // --- تعداد نتیجه و Clear filters ---
+  // ارتفاع ثابت، تا با اومدن و رفتن Clear filters لیست نپره
+  results: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    minHeight: 44,
+  },
+  resultsText: {
+    fontSize: 13,
+    color: colors.textMuted,
+    fontVariant: ["tabular-nums"],
+  },
+  clearButton: {
+    justifyContent: "center",
+    minHeight: 44, // اندازه‌ی مناسب برای لمس با انگشت
+    paddingLeft: spacing.md,
+  },
+  clearText: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: colors.primary,
+  },
+
   // --- وقتی هنوز خاطره‌ای نیست ---
   empty: {
     flex: 1,

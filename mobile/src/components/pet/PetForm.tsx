@@ -59,7 +59,7 @@ export default function PetForm({
 
   const [loading, setLoading] = useState(false);
 
-  const { image, setImage, pickImage, takePhoto } = useImagePicker([1, 1]);
+  const { image, pickImage, takePhoto } = useImagePicker([1, 1]);
 
   const showImageOptions = () => {
     Alert.alert("Pet Picture", "Choose an option", [

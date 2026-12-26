@@ -19,11 +19,11 @@ export function calculateAge(birthDate: string): string {
   }
 
   if (years > 0) {
-    return `${years} years`;
+    return `${years} ${years === 1 ? "year" : "years"}`;
   }
 
   if (months > 0) {
-    return `${months} months`;
+    return `${months} ${months === 1 ? "month" : "months"}`;
   }
 
   return "Less than a month";
