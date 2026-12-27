@@ -39,20 +39,25 @@ export const cancelAllNotifications = async (): Promise<void> => {
   await Notifications.cancelAllScheduledNotificationsAsync();
 };
 
-export const rescheduleVaccinationReminders = async (): Promise<void> => {
-  if (Platform.OS === "web") return;
+export const rescheduleVaccinationReminders = async (): Promise<boolean> => {
+  if (Platform.OS === "web") return false;
 
-  await cancelAllNotifications();
-
-  const hasPermission = await requestNotificationPermission();
-
-  if (!hasPermission) return;
-
+  // First fetch vaccination data.
   const { data, error } = await getAllVaccinations();
 
+  // If fetching fails, keep existing reminders.
   if (error) {
     throw new Error(error);
   }
+
+  // Check notification permission.
+  const hasPermission = await requestNotificationPermission();
+
+  if (!hasPermission) return false;
+
+  // Only cancel old reminders after successfully fetching data
+  // and confirming notification permission.
+  await cancelAllNotifications();
 
   const now = new Date();
 
@@ -92,4 +97,6 @@ export const rescheduleVaccinationReminders = async (): Promise<void> => {
       },
     });
   }
+
+  return true;
 };

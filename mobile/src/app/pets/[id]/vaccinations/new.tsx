@@ -55,23 +55,36 @@ export default function NewVaccinationScreen() {
       }
 
       let reminderError = false;
+      let permissionDenied = false;
 
       try {
         const remindersEnabled = await getRemindersEnabled();
 
         if (remindersEnabled) {
-          await rescheduleVaccinationReminders();
+          const remindersUpdated = await rescheduleVaccinationReminders();
+
+          if (!remindersUpdated) {
+            permissionDenied = true;
+          }
         }
       } catch (error) {
         reminderError = true;
         console.error("Reminder update error:", error);
       }
 
+      let message = "Vaccination added successfully!";
+
+      if (permissionDenied) {
+        message =
+          "Vaccination was added successfully, but notification permission was denied. You won't receive vaccination reminders.";
+      } else if (reminderError) {
+        message =
+          "Vaccination was added successfully, but reminders could not be updated.";
+      }
+
       Alert.alert(
-        reminderError ? "Vaccination saved" : "Success",
-        reminderError
-          ? "Vaccination was added, but reminders could not be updated."
-          : "Vaccination added successfully!",
+        reminderError || permissionDenied ? "Vaccination saved" : "Success",
+        message,
         [
           {
             text: "OK",
@@ -148,9 +161,7 @@ export default function NewVaccinationScreen() {
               <DateField
                 value={nextDueDate}
                 onChange={setNextDueDate}
-                minimumDate={
-                  dateGiven ? parseLocalDate(dateGiven) : undefined
-                }
+                minimumDate={dateGiven ? parseLocalDate(dateGiven) : undefined}
                 placeholder="Select next due date"
                 clearable
               />
